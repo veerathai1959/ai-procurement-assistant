@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ผู้ช่วยระเบียบจัดซื้อจัดจ้างภาครัฐ</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=Sarabun:wght@400;500;600;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f1e8;color:#17302e;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(1.5rem,6vw,2.2rem);line-height:1.25;margin:0;overflow-wrap:anywhere}
+.purpose{color:#5c6f6b;margin:6px 0 0;overflow-wrap:anywhere}
+.card{background:#fffdf7;border:1px solid #ddd3bc;border-radius:24px;padding:18px;margin-top:18px;box-shadow:0 8px 24px rgba(23,48,46,.08)}
+.doc-label{font-weight:700;margin:0 0 8px}
+.doc-btns{display:flex;flex-wrap:wrap;gap:8px}
+.doc-btn{border:1px solid #0b6e63;background:#fff;color:#0b6e63;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.doc-btn.active{background:#0b6e63;color:#fff}
+.doc-note{color:#5c6f6b;font-size:.95rem;margin:8px 0 0;overflow-wrap:anywhere}
+label{display:block;font-weight:700;margin:18px 0 6px}
+.row{display:flex;gap:8px}
+input{flex:1;min-width:0;border:1px solid #ddd3bc;border-radius:16px;padding:12px 14px;font:inherit;background:#fff;color:#17302e}
+input:focus{outline:none;border-color:#0b6e63;box-shadow:0 0 0 3px rgba(11,110,99,.18)}
+.ask{border:0;border-radius:999px;background:#f2a81d;color:#4a2f00;padding:12px 26px;font:inherit;font-weight:800;cursor:pointer}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{border:1px solid #ddd3bc;background:#efe9da;border-radius:999px;padding:6px 14px;font:inherit;font-size:.95rem;cursor:pointer}
+.result{margin-top:18px;background:#f4f1e8;border-radius:18px;padding:16px;min-height:72px}
+.conclusion{font-size:1.1rem;font-weight:700;margin:0;overflow-wrap:anywhere}
+.evidence{margin:8px 0 0;padding-left:20px;color:#3d554f}
+.evidence li{overflow-wrap:anywhere}
+.regulation{margin-top:12px;background:#fdeecb;border-radius:14px;padding:12px 14px;overflow-wrap:anywhere}
+.source{margin:12px 0 0;font-size:.95rem;font-weight:700;color:#0b6e63;overflow-wrap:anywhere}
+.placeholder{color:#5c6f6b;margin:0}
+.warning{color:#b3402a;font-weight:600;font-size:.95rem;margin-top:16px}
+.mode-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode-btn{border:1px solid #0b6e63;background:#fff;color:#0b6e63;border-radius:999px;padding:10px 8px;font:inherit;font-weight:800;cursor:pointer}
+.mode-btn.active{background:#0b6e63;color:#fff}
+.explain{background:#efe9da;border-radius:14px;padding:12px 14px;margin:12px 0 0;font-size:.95rem;overflow-wrap:anywhere}
+.doc-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid #ddd3bc;border-radius:16px;padding:8px;margin-top:8px;background:#fff}
+.doc-row .doc-btn{flex:1 1 160px;text-align:left}
+.doc-btn:disabled{opacity:.45;cursor:default}
+.small-btn{border:1px solid #0b6e63;background:#fff;color:#0b6e63;border-radius:999px;padding:7px 13px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
+.small-btn.on{background:#dff2e2;border-color:#1c7a3d;color:#1c7a3d}
+.small-btn.off{background:#f4f1e8;border-color:#b9ac8d;color:#5c6f6b}
+.danger-btn{border:1px solid #b3402a;background:#fff;color:#b3402a;border-radius:999px;padding:7px 13px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer}
+.danger-btn.solid{background:#b3402a;color:#fff}
+.add-btn{margin-top:12px;border:0;border-radius:999px;background:#f2a81d;color:#4a2f00;padding:10px 22px;font:inherit;font-weight:800;cursor:pointer}
+.form-box{margin-top:12px;border:1px solid #ddd3bc;border-radius:16px;padding:14px;background:#fff}
+.form-box label{margin-top:10px}
+.form-box label:first-child{margin-top:0}
+textarea{width:100%;border:1px solid #ddd3bc;border-radius:16px;padding:12px 14px;font:inherit;background:#fff;color:#17302e;resize:vertical}
+textarea:focus{outline:none;border-color:#0b6e63;box-shadow:0 0 0 3px rgba(11,110,99,.18)}
+.form-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.confirm-box{margin-top:12px;border:2px solid #b3402a;background:#fdf0ec;border-radius:16px;padding:14px;overflow-wrap:anywhere}
+.api-box{margin-top:18px;border:1px solid #ddd3bc;border-radius:16px;padding:14px;background:#fff}
+.api-box label{margin-top:0}
+.api-input{width:100%}
+.api-btns{display:flex;gap:8px;margin-top:8px}
+.api-btns button{flex:1 1 0;min-width:0;white-space:nowrap;padding-left:8px;padding-right:8px}
+.api-note{color:#5c6f6b;font-size:.92rem;margin:8px 0 0;overflow-wrap:anywhere}
+.status-msg{margin:12px 0 0;font-weight:700;color:#0b6e63;overflow-wrap:anywhere}
+/* ---- friendly refresh: clean, airy, mobile-first ---- */
+body{font-family:'Sarabun',system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;color:#14332f;background:linear-gradient(180deg,#e3f2ec 0,#f4f8f1 240px,#f7f5ec 100%);min-height:100dvh}
+.wrap{max-width:680px;padding:30px 18px 52px}
+.hero{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.hero-text{min-width:0}
+h1{font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:clamp(1.7rem,6.5vw,2.4rem);color:#0a5c52;letter-spacing:.01em}
+.purpose{color:#5a7268;margin-top:8px;font-size:1.02rem}
+.help-btn{flex-shrink:0;min-height:46px;border:1.5px solid #9fc9bc;background:#ffffff;color:#0a5c52;border-radius:999px;padding:10px 18px;font:inherit;font-family:'Prompt','Sarabun',sans-serif;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(10,92,82,.10)}
+.help-btn:active{transform:scale(.97)}
+.card{background:rgba(255,255,255,.96);border:1px solid #dcebe4;border-radius:28px;padding:24px;margin-top:22px;box-shadow:0 16px 40px rgba(10,92,82,.10)}
+.doc-label{font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:1.02rem;color:#14332f;margin:0 0 12px}
+.mode-btns{background:#e6f2ee;border-radius:999px;padding:5px;gap:5px}
+.mode-btn{border:0;background:transparent;color:#41665e;border-radius:999px;min-height:54px;padding:12px 10px;font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:1.02rem;transition:background .18s,color .18s}
+.mode-btn.active{background:linear-gradient(135deg,#0d8574,#0a5c52);color:#fff;box-shadow:0 6px 16px rgba(10,92,82,.28)}
+.mode-note{color:#0a5c52;font-weight:600;font-size:.97rem;margin:14px 2px 0;overflow-wrap:anywhere}
+#docBox{margin-top:26px}
+#docBtns{display:flex;flex-wrap:wrap;gap:10px}
+.doc-btn{min-height:54px;border:1.5px solid #bcd9d1;background:#f4faf7;color:#0a5c52;border-radius:999px;padding:13px 22px;font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:1.02rem;transition:background .18s,color .18s,transform .1s}
+.doc-btn:active{transform:scale(.97)}
+.doc-btn.active{background:linear-gradient(135deg,#0d8574,#0a5c52);border-color:transparent;color:#fff;box-shadow:0 8px 18px rgba(10,92,82,.30)}
+.doc-note{color:#0a5c52;font-weight:700;font-size:.97rem;margin-top:12px}
+.ask-label{font-family:'Prompt','Sarabun',sans-serif;font-weight:600;margin:28px 0 12px}
+.row{gap:10px}
+input{min-height:58px;border:1.5px solid #cfe3db;border-radius:18px;padding:14px 16px;font-size:1.05rem;background:#fbfefd;color:#14332f}
+input:focus{border-color:#0d8574;box-shadow:0 0 0 4px rgba(13,133,116,.16)}
+.ask{min-height:58px;border-radius:18px;background:linear-gradient(135deg,#f7b733,#f2a81d);color:#4a2f00;padding:14px 32px;font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:1.08rem;box-shadow:0 8px 18px rgba(242,168,29,.35);transition:transform .1s}
+.ask:active{transform:scale(.97)}
+.chips{gap:9px;margin-top:14px}
+.chip{min-height:46px;border:1px solid #d7e9e1;background:#eef6f2;color:#0a5c52;border-radius:999px;padding:10px 17px;font-size:.98rem;font-weight:600}
+.chip:active{background:#dff0e8}
+.result{margin-top:22px;background:#f2f8f5;border:1px solid #dcebe4;border-radius:22px;padding:20px;min-height:88px}
+.conclusion{font-family:'Prompt','Sarabun',sans-serif;font-weight:500;font-size:1.18rem;line-height:1.55;color:#14332f}
+.evidence{color:#41665e;margin-top:10px}
+.regulation{background:#fdf3d7;border-radius:16px;padding:14px 16px}
+.source{display:inline-block;background:#dff2e9;color:#0a5c52;border-radius:999px;padding:6px 14px;font-size:.93rem;margin-top:14px}
+.placeholder{color:#7a9186}
+.fold{margin-top:18px;border-top:1px solid #e3efe9}
+.fold summary{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;font-family:'Prompt','Sarabun',sans-serif;font-weight:600;color:#0a5c52;padding:8px 2px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"›";font-size:1.5rem;line-height:1;color:#9fc9bc;transition:transform .18s}
+.fold[open ] summary::after{transform:rotate(90deg)}
+.fold-body{padding:2px 2px 10px}
+.doc-row{background:#f7fbf9;border:1px solid #e0ede7;border-radius:18px;padding:12px;margin-top:10px;gap:8px}
+.doc-name{flex:1 1 140px;min-width:0;font-weight:700;overflow-wrap:anywhere;padding:6px 4px}
+.small-btn,.danger-btn{min-height:46px;padding:10px 17px;font-weight:700}
+.small-btn{border-color:#9fc9bc;color:#0a5c52}
+.small-btn.on{background:#dff2e2}
+.small-btn.off{background:#eef2ef;color:#5a7268;border-color:#c9d6cf}
+.add-btn{min-height:50px;margin-top:14px;padding:12px 24px;font-family:'Prompt','Sarabun',sans-serif;font-weight:600;box-shadow:0 6px 16px rgba(242,168,29,.32)}
+.form-box{border-color:#dcebe4;border-radius:20px;padding:16px;background:#fbfefd}
+.form-box input{width:100%}
+textarea{border:1.5px solid #cfe3db;border-radius:18px;padding:14px 16px;font-size:1.02rem}
+textarea:focus{border-color:#0d8574;box-shadow:0 0 0 4px rgba(13,133,116,.16)}
+.confirm-box{border-radius:20px;padding:16px}
+.api-input{width:100%;min-height:58px}
+.api-btns{gap:10px;margin-top:12px}
+.api-btns button{min-height:50px;font-size:1rem}
+.api-note{color:#5a7268;font-size:.95rem;margin-top:12px}
+.status-msg{color:#0a5c52}
+.warning{color:#7a6a3a;font-weight:600;font-size:.94rem;text-align:center;margin-top:20px;overflow-wrap:anywhere}
+.popup-backdrop{position:fixed;inset:0;z-index:50;background:rgba(10,50,45,.48);display:flex;align-items:center;justify-content:center;padding:18px}
+.popup-backdrop[hidden]{display:none!important}
+.popup{background:#ffffff;border-radius:28px;width:100%;max-width:560px;max-height:88dvh;overflow-y:auto;padding:26px;box-shadow:0 24px 60px rgba(10,50,45,.30)}
+.popup-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.popup h2{font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:1.45rem;color:#0a5c52;margin:0}
+.popup h3{font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:1.05rem;color:#0a5c52;margin:20px 0 6px}
+.popup p{margin:0;color:#33524a;overflow-wrap:anywhere}
+.popup-x{flex-shrink:0;width:46px;height:46px;border:0;border-radius:999px;background:#eef6f2;color:#0a5c52;font-size:1.25rem;cursor:pointer}
+.popup-ok{width:100%;min-height:54px;margin-top:24px;border:0;border-radius:999px;background:linear-gradient(135deg,#0d8574,#0a5c52);color:#fff;font:inherit;font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:1.05rem;cursor:pointer}
+.hero-btns{display:flex;flex-direction:column;gap:8px;flex-shrink:0}
+.report-btn{border-color:#e8b4a0;color:#b3402a}
+.theme-btn{border:2px solid #f2a81d;background:#fdf3d7;color:#7a5200}
+.popup label{display:block;font-family:'Prompt','Sarabun',sans-serif;font-weight:600;margin:18px 0 8px;color:#14332f}
+.popup select{width:100%;min-height:54px;border:1.5px solid #cfe3db;border-radius:18px;padding:12px 14px;font:inherit;font-size:1.02rem;background:#fbfefd;color:#14332f}
+.popup select:focus{outline:none;border-color:#0d8574;box-shadow:0 0 0 4px rgba(13,133,116,.16)}
+.popup input[type="text"]{width:100%}
+.report-hint{color:#5a7268;font-size:.94rem;margin-top:8px;overflow-wrap:anywhere}
+.send-btn{display:block;width:100%;min-height:54px;margin-top:10px;border-radius:999px;padding:14px 18px;font:inherit;font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:1.02rem;text-align:center;text-decoration:none;cursor:pointer;border:1.5px solid transparent}
+.send-btn:active{transform:scale(.98)}
+.send-email{background:linear-gradient(135deg,#0d8574,#0a5c52);color:#fff}
+.send-line{background:#06c755;color:#fff}
+.send-messenger{background:#0084ff;color:#fff}
+.send-copy{background:#ffffff;border-color:#9fc9bc;color:#0a5c52}
+.report-none{background:#fdf3d7;border-radius:16px;padding:14px 16px;margin-top:16px;font-weight:600;overflow-wrap:anywhere}
+.report-status{margin-top:14px;font-weight:700;color:#0a5c52;overflow-wrap:anywhere}
+button:focus-visible,summary:focus-visible{outline:3px solid rgba(13,133,116,.45);outline-offset:2px}
+.settings-section{border:1px solid #dcebe4;border-radius:20px;padding:16px;margin-top:16px;background:#f7fbf9}
+.settings-section h3{margin-top:0}
+.settings-section .send-btn{margin-top:12px}
+#helpPopup,#reportPopup{z-index:60}
+/* ---- dark mode: soft deep-teal, warm off-white text, clear controls ---- */
+body[data-theme="dark"]{background:linear-gradient(180deg,#0d1f1c 0,#122622 240px,#101d1b 100%);color:#eef3ec;color-scheme:dark}
+body[data-theme="dark"] h1{color:#7fd8c3}
+body[data-theme="dark"] .purpose{color:#b3c4bc}
+body[data-theme="dark"] .help-btn{background:#1a2a27;border-color:#38514a;color:#a8e6d5;box-shadow:none}
+body[data-theme="dark"] .report-btn{border-color:#6b463c;color:#ffab94}
+body[data-theme="dark"] .theme-btn{background:#3d341f;border-color:#f2b544;color:#f5e3b0}
+body[data-theme="dark"] .explain{background:#223631;color:#d7e2da}
+body[data-theme="dark"] .card{background:#1a2a27;border-color:#38514a;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+body[data-theme="dark"] .doc-label,body[data-theme="dark"] .ask-label{color:#eef3ec}
+body[data-theme="dark"] .mode-btns{background:#14211e}
+body[data-theme="dark"] .mode-btn{color:#b3c4bc}
+body[data-theme="dark"] .mode-btn.active{background:linear-gradient(135deg,#1d9a82,#14705f);color:#fff}
+body[data-theme="dark"] .mode-note,body[data-theme="dark"] .doc-note{color:#a8e6d5}
+body[data-theme="dark"] .doc-btn{background:#223631;border-color:#38514a;color:#a8e6d5}
+body[data-theme="dark"] .doc-btn.active{background:linear-gradient(135deg,#1d9a82,#14705f);color:#fff}
+body[data-theme="dark"] input,body[data-theme="dark"] textarea,body[data-theme="dark"] .popup select{background:#14211e;border-color:#38514a;color:#eef3ec}
+body[data-theme="dark"] input::placeholder,body[data-theme="dark"] textarea::placeholder{color:#8fa69d}
+body[data-theme="dark"] .chip{background:#223631;border-color:#38514a;color:#a8e6d5}
+body[data-theme="dark"] .result{background:#14211e;border-color:#38514a}
+body[data-theme="dark"] .conclusion{color:#eef3ec}
+body[data-theme="dark"] .evidence{color:#b3c4bc}
+body[data-theme="dark"] .regulation{background:#3d341f;color:#f5e3b0}
+body[data-theme="dark"] .source{background:#1e3a2a;color:#a8e6d5}
+body[data-theme="dark"] .placeholder{color:#8fa69d}
+body[data-theme="dark"] .fold{border-top-color:#38514a}
+body[data-theme="dark"] .fold summary{color:#a8e6d5}
+body[data-theme="dark"] .doc-row{background:#223631;border-color:#38514a}
+body[data-theme="dark"] .small-btn{background:#223631;border-color:#4a6a60;color:#a8e6d5}
+body[data-theme="dark"] .small-btn.on{background:#1e3a2a;color:#7fd79b;border-color:#2f6b45}
+body[data-theme="dark"] .small-btn.off{background:#2a3532;color:#b3c4bc;border-color:#4a5a54}
+body[data-theme="dark"] .danger-btn{background:#223631;color:#ffab94;border-color:#8a5546}
+body[data-theme="dark"] .danger-btn.solid{background:#a63d28;color:#fff}
+body[data-theme="dark"] .form-box,body[data-theme="dark"] .api-box{background:#14211e;border-color:#38514a}
+body[data-theme="dark"] .confirm-box{background:#3a2723}
+body[data-theme="dark"] .api-note,body[data-theme="dark"] .report-hint{color:#b3c4bc}
+body[data-theme="dark"] .status-msg,body[data-theme="dark"] .report-status{color:#a8e6d5}
+body[data-theme="dark"] .warning{color:#cbbd8f}
+body[data-theme="dark"] .popup{background:#1a2a27;color:#eef3ec}
+body[data-theme="dark"] .popup h2,body[data-theme="dark"] .popup h3{color:#7fd8c3}
+body[data-theme="dark"] .popup p{color:#d7e2da}
+body[data-theme="dark"] .popup label{color:#eef3ec}
+body[data-theme="dark"] .popup-x{background:#223631;color:#a8e6d5}
+body[data-theme="dark"] .settings-section{background:#14211e;border-color:#38514a}
+body[data-theme="dark"] .send-copy{background:#223631;border-color:#4a6a60;color:#a8e6d5}
+body[data-theme="dark"] .report-none{background:#3d341f;color:#f5e3b0}
+.version-line{font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:1.08rem;color:#0a5c52;margin:0;overflow-wrap:anywhere}
+.changelog-box{background:#eef6f2;border-radius:16px;padding:14px 16px;margin-top:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.update-steps{margin:10px 0 0;padding-left:22px;color:#33524a}
+.update-steps li{margin-top:6px;overflow-wrap:anywhere}
+#updatePopup{z-index:70}
+body[data-theme="dark"] .version-line{color:#7fd8c3}
+body[data-theme="dark"] .changelog-box{background:#223631;color:#d7e2da}
+body[data-theme="dark"] .update-steps{color:#d7e2da}
+@media (max-width:480px){.wrap{padding:22px 14px 44px}.card{padding:19px;border-radius:24px}.ask{padding:14px 24px}.popup{padding:21px;border-radius:24px}}
+</style>
+</head>
+<body>
+<script>try{var t=window.localStorage.getItem("ai-standalone-theme")||window.localStorage.getItem("ai-standalone-theme:"+"ผู้ช่วยระเบียบจัดซื้อจัดจ้างภาครัฐ");if(t==="dark")document.body.setAttribute("data-theme","dark");}catch(e){}</script>
+<main class="wrap">
+<header class="hero">
+<div class="hero-text">
+<h1>ผู้ช่วยระเบียบจัดซื้อจัดจ้างภาครัฐ</h1>
+<p class="purpose">อ่านเอกสารจัดซื้อจัดจ้าง ตอบเรื่องวงเงิน วิธีจัดซื้อ และการส่งมอบ โดยอ้างอิงกรมบัญชีกลาง กระทรวงการคลัง</p>
+</div>
+<div class="hero-btns">
+<button class="help-btn theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="กำลังใช้โหมดสว่าง กดเพื่อเปลี่ยนเป็นโหมดมืด">☾ โหมดมืด</button>
+<button class="help-btn" id="settingsBtn" type="button" aria-haspopup="dialog">⚙ ตั้งค่า</button>
+<button class="help-btn report-btn" id="reportBtn" type="button" aria-haspopup="dialog">⚠ รายงานปัญหา</button>
+</div>
+</header>
+<section class="card">
+<p class="doc-label">เลือกโหมดถาม-ตอบ</p>
+<div class="mode-btns">
+<button class="mode-btn active" id="modeDocBtn" type="button" aria-pressed="true">▤ ตอบจากเอกสาร</button>
+<button class="mode-btn" id="modeGeneralBtn" type="button" aria-pressed="false">? ถามทั่วไปโดยตรง</button>
+</div>
+<p class="mode-note" id="modeNote">● โหมดตอบจากเอกสาร — ตอบจากเอกสารที่เลือกเท่านั้น</p>
+<div id="docBox">
+<p class="doc-label">▤ เอกสารที่กำลังใช้ตอบ</p>
+<div id="docBtns"></div>
+<p class="doc-note" id="docNote"></p>
+<details class="fold" id="docManageFold">
+<summary>▤ จัดการเอกสาร (เพิ่ม ลบ เปิด-ปิดใช้)</summary>
+<div class="fold-body">
+<div id="docManageList"></div>
+<button class="add-btn" id="addDocBtn" type="button">เพิ่มเอกสาร</button>
+<div class="form-box" id="addDocForm" hidden>
+<label for="newDocName">ชื่อเอกสาร</label>
+<input id="newDocName" type="text" placeholder="เช่น หนังสืออนุมัติจัดซื้อเครื่องพิมพ์" autocomplete="off">
+<label for="newDocText">เนื้อหาเอกสาร (วางข้อความทั้งฉบับ)</label>
+<textarea id="newDocText" rows="8" placeholder="วางข้อความเอกสารที่นี่ เช่น เรื่อง … รายการ: … วงเงิน … บาท ส่งมอบภายใน … วัน"></textarea>
+<div class="form-btns">
+<button class="ask" id="saveDocBtn" type="button">บันทึกเอกสารนี้</button>
+<button class="small-btn" id="cancelDocBtn" type="button">ยกเลิก</button>
+</div>
+<p class="api-note">เอกสารที่เพิ่มจะบันทึกไว้ในเครื่องนี้เท่านั้น เปิดใช้ตอบได้ทันที และลบออกได้ทุกเมื่อ</p>
+</div>
+<div class="confirm-box" id="docConfirm" hidden>
+<p id="docConfirmText" style="margin:0;font-weight:700"></p>
+<div class="form-btns">
+<button class="danger-btn solid" id="confirmDeleteDocBtn" type="button">ยืนยันลบเอกสาร</button>
+<button class="small-btn" id="cancelDeleteDocBtn" type="button">ยกเลิก ไม่ลบ</button>
+</div>
+</div>
+<div id="restoreBox"></div>
+<p class="status-msg" id="docStatus" aria-live="polite"></p>
+</div>
+</details>
+</div>
+<label class="ask-label" for="q">? พิมพ์คำถาม</label>
+<div class="row">
+<input id="q" type="text" placeholder="เช่น วงเงินเท่าไร?" autocomplete="off">
+<button class="ask" id="askBtn" type="button">ถาม</button>
+</div>
+<div class="chips" id="chips"></div>
+<div class="result" id="result" aria-live="polite"></div>
+</section>
+<p class="warning">ไม่พบข้อมูลจะบอกว่าไม่พบ ไม่แต่งคำตอบเอง · ปุ่มโหมดมืดอยู่ด้านบนสุด กดสลับได้ทันที · วิธีใช้และ API Key อยู่ใน “ตั้งค่า” ด้านบน</p>
+</main>
+<div class="popup-backdrop" id="settingsPopup" hidden>
+<div class="popup" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+<div class="popup-head">
+<h2 id="settingsTitle">⚙ ตั้งค่า</h2>
+<button class="popup-x" id="settingsCloseBtn" type="button" aria-label="ปิดตั้งค่า">✕</button>
+</div>
+<div class="settings-section">
+<h3>☾ โหมดมืด</h3>
+<p id="themeNote">กำลังใช้โหมดสว่างอยู่ โปรแกรมจะจำค่าที่เลือกไว้ในเครื่องนี้ เปิดครั้งหน้าจะเป็นโหมดเดิม</p>
+<button class="send-btn send-email" id="themeToggleBtn" type="button" aria-pressed="false">☾ เปลี่ยนเป็นโหมดมืด</button>
+</div>
+<div class="settings-section">
+<h3>⚿ API Key ของผู้ใช้เอง (ทางเลือก)</h3>
+<label for="apiKeyInput" style="margin-top:4px">API Key ของผู้ใช้เอง (ทางเลือก)</label>
+<input class="api-input" id="apiKeyInput" type="password" placeholder="วาง API Key ของตัวเองที่นี่" autocomplete="off">
+<div class="api-btns">
+<button class="small-btn" id="saveApiKeyBtn" type="button">บันทึกในเครื่องนี้</button>
+<button class="danger-btn" id="clearApiKeyBtn" type="button">ลบ API Key</button>
+</div>
+<p class="api-note" id="apiKeyStatus">ยังไม่มี API Key ในเครื่องนี้ โปรแกรมจึงตอบได้เฉพาะเอกสารที่เปิดใช้และความรู้ทั่วไปที่ฝึกไว้ ถ้าถามเรื่องใหม่นอกเหนือจากนั้นจะบอกว่าไม่พบ ไม่แต่งคำตอบเอง</p>
+</div>
+<div class="settings-section">
+<h3>? วิธีใช้</h3>
+<p>คำอธิบายทั้งหมดเรื่องโหมดถาม-ตอบ เอกสาร API Key โหมดมืด และการรายงานปัญหา</p>
+<button class="send-btn send-copy" id="helpBtn" type="button" aria-haspopup="dialog">? เปิดวิธีใช้ทั้งหมด</button>
+</div>
+<div class="settings-section">
+<h3>ⓘ เกี่ยวกับโปรแกรมและอัพเดท</h3>
+<p class="version-line" id="versionLine">รุ่น …</p>
+<p id="versionNote" style="margin-top:8px">เลขรุ่นนี้จะแนบไปในรายงานปัญหาอัตโนมัติทุกครั้ง ผู้สร้างจึงรู้ว่าคุณใช้รุ่นไหนอยู่</p>
+<div class="changelog-box" id="changelogBox"></div>
+<button class="send-btn send-email" id="checkUpdateBtn" type="button">↻ ตรวจรุ่นล่าสุด</button>
+<button class="send-btn send-copy" id="updateHelpBtn" type="button" aria-haspopup="dialog">วิธีอัพเดทและบันทึกการเปลี่ยนแปลง</button>
+<p class="api-note" id="updateStatus" aria-live="polite"></p>
+<h3 style="margin-top:22px">สำรองข้อมูลผู้ใช้ก่อนอัพเดท</h3>
+<p>ส่งออกเอกสารที่คุณเพิ่มเอง คลังความรู้ และการตั้งค่าเป็นไฟล์สำรอง เก็บไว้ก่อนอัพเดท แล้วนำเข้ากลับหลังอัพเดทได้ ไฟล์สำรองไม่มี API Key ส่วน API Key ที่เก็บในเครื่องนี้ยังคงอยู่เหมือนเดิม</p>
+<button class="send-btn send-copy" id="exportUserDataBtn" type="button">สำรองข้อมูลผู้ใช้ก่อนอัพเดท</button>
+<div id="userBackupBox" hidden>
+<label for="userBackupText">ข้อมูลสำรองของผู้ใช้ (คัดลอกไปเก็บในโน้ตหรือไฟล์)</label>
+<textarea id="userBackupText" rows="6" readonly></textarea>
+<button class="send-btn send-email" id="copyUserBackupBtn" type="button">คัดลอกข้อมูลสำรอง</button>
+<button class="send-btn send-copy" id="shareUserBackupBtn" type="button">แชร์ไฟล์ / บันทึกลงไฟล์</button>
+</div>
+<label for="userImportText">นำเข้าข้อมูลที่สำรองไว้ (หลังอัพเดท)</label>
+<textarea id="userImportText" rows="4" placeholder="วางข้อมูลสำรองที่เคยคัดลอกเก็บไว้ที่นี่"></textarea>
+<label for="userImportFile">หรือเลือกไฟล์สำรอง</label>
+<input id="userImportFile" type="file" accept=".json,application/json,text/plain" style="width:100%">
+<button class="send-btn send-copy" id="checkUserImportBtn" type="button">ตรวจข้อมูลสำรองเพื่อนำเข้า</button>
+<div class="confirm-box" id="userImportConfirm" hidden>
+<p id="userImportConfirmText" style="margin:0;font-weight:700"></p>
+<div class="form-btns">
+<button class="ask" id="confirmUserImportBtn" type="button">ยืนยันนำเข้ากลับ</button>
+<button class="small-btn" id="cancelUserImportBtn" type="button">ยกเลิก ไม่นำเข้า</button>
+</div>
+</div>
+<p class="status-msg" id="userDataStatus" aria-live="polite"></p>
+</div>
+<div class="settings-section">
+<h3>⚠ ช่องทางรายงานปัญหา</h3>
+<p id="settingsReportChannels">ช่องทางที่ผู้สร้างตั้งไว้จะแสดงตรงนี้</p>
+<button class="send-btn send-copy" id="settingsReportBtn" type="button" aria-haspopup="dialog">⚠ รายงานปัญหา</button>
+</div>
+<button class="popup-ok" id="settingsOkBtn" type="button">ปิดตั้งค่า</button>
+</div>
+</div>
+<div class="popup-backdrop" id="helpPopup" hidden>
+<div class="popup" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+<div class="popup-head">
+<h2 id="helpTitle">วิธีใช้</h2>
+<button class="popup-x" id="helpCloseBtn" type="button" aria-label="ปิดวิธีใช้">✕</button>
+</div>
+<h3>▤ โหมดตอบจากเอกสาร</h3>
+<p>ตอบเฉพาะจากเอกสารที่เปิดใช้อยู่เท่านั้น อ้างอิงชื่อเอกสารทุกครั้ง ถ้าไม่พบในเอกสารจะบอกว่าไม่พบ ไม่แต่งเติม เลือกเอกสารที่ใช้ตอบได้จากปุ่มเอกสารบนหน้าหลัก ปุ่มที่เข้มคือเอกสารที่กำลังใช้อยู่</p>
+<h3>? โหมดถามทั่วไปโดยตรง</h3>
+<p>ไม่ต้องอิงเอกสาร ตอบจากคลังความรู้ทั่วไปที่ฝึกไว้แยกต่างหาก และจะบอกทุกครั้งว่าเป็นความรู้ทั่วไป ไม่ใช่ข้อมูลจากเอกสารฉบับใด ถ้าไม่พบในคลังจะบอกว่าไม่พบ ไม่แต่งคำตอบเอง</p>
+<h3>เอกสารแต่ละฉบับแยกกันสนิท</h3>
+<p>คำตอบใช้เฉพาะเอกสารที่เลือกและเปิดใช้อยู่ ไม่ยกข้อมูลจากเอกสารอื่นมาเติม เพิ่มเอกสารของตัวเอง ลบเอกสาร หรือปิดใช้เอกสารที่ไม่ต้องการได้ในส่วน “จัดการเอกสาร” เอกสารที่เพิ่มจะบันทึกไว้ในเครื่องนี้เท่านั้น เปิดใช้ตอบได้ทันที และลบออกได้ทุกเมื่อ</p>
+<h3>⚿ เรื่อง API และ API Key</h3>
+<p>ทั้งสองโหมดเป็นโหมดไม่ใช้ API ตอบได้เฉพาะเอกสารที่เปิดใช้และความรู้ทั่วไปที่ฝึกไว้เท่านั้น ถ้าอยากถามเรื่องใหม่นอกเหนือจากนั้น ต้องใช้ API Key ของผู้ใช้เองเชื่อมต่อ API ก่อน ใส่คีย์ได้ในส่วน “API Key ของผู้ใช้เอง” ใน “ตั้งค่า” ด้านบน คีย์ที่ใส่จะเก็บเฉพาะในเครื่องนี้เท่านั้น ไม่ได้ฝังอยู่ในโค้ดที่แจก และโปรแกรมรุ่นนี้ยังไม่ส่งคีย์ออกไปไหน การถามเรื่องใหม่นอกคลังที่ฝึกไว้ต้องเชื่อมต่อ API ก่อนจึงจะตอบได้ ถ้าไม่มี API Key โปรแกรมจะบอกว่าไม่พบเสมอ ไม่แกล้งตอบเรื่องที่ไม่รู้</p>
+<h3>☾ โหมดมืด</h3>
+<p>กดปุ่ม “โหมดมืด” หรือ “โหมดสว่าง” ด้านบนสุดของหน้าหลักเพื่อสลับได้ทันที หรือสลับใน “ตั้งค่า” ก็ได้ สองปุ่มนี้ตรงกันเสมอ เปลี่ยนที่หนึ่งอีกที่เปลี่ยนตาม โปรแกรมจะจำค่าที่เลือกไว้ในเครื่องนี้ เปิดครั้งหน้าจะเป็นโหมดเดิม โหมดมืดเปลี่ยนทั้งหน้าจอ พื้นหลังเข้ม ตัวอักษรอ่อนอ่านชัด อ่านสบายตาในที่แสงน้อย</p>
+<h3>ⓘ รุ่นและการอัพเดท</h3>
+<p>เลขรุ่นและวันที่ของโปรแกรมนี้ดูได้ใน “ตั้งค่า” หัวข้อ “เกี่ยวกับโปรแกรมและอัพเดท” พร้อมบันทึกการเปลี่ยนแปลงของรุ่นปัจจุบัน กด “ตรวจรุ่นล่าสุด” เพื่อเปิดลิงก์ที่ผู้สร้างตั้งไว้ ถ้าผู้สร้างยังไม่ได้ตั้งลิงก์ โปรแกรมจะแสดงวิธีอัพเดทแบบง่าย คือสำรองข้อมูลก่อน แล้วนำไฟล์รุ่นใหม่มาวางแทนไฟล์เดิม เอกสารที่คุณเพิ่มเอง การตั้งค่า และ API Key ที่เก็บในเครื่องนี้ยังคงอยู่ เพราะชื่อที่เก็บข้อมูลคงที่ไม่เปลี่ยนตามเลขรุ่น และมีปุ่มสำรองข้อมูลผู้ใช้ก่อนอัพเดทกับปุ่มนำเข้ากลับหลังอัพเดทในหัวข้อเดียวกัน</p>
+<h3>⚠ รายงานปัญหา</h3>
+<p>ถ้าโปรแกรมตอบผิด ตอบไม่พบข้อมูล หรือใช้งานยาก กดปุ่ม “รายงานปัญหา” ด้านบน หรือใน “ตั้งค่า” เลือกประเภทปัญหา เล่าเรื่องสั้น ๆ แล้วส่งถึงผู้สร้างทางอีเมล์ LINE หรือ Messenger ตามช่องทางที่ผู้สร้างตั้งค่าไว้ โปรแกรมจะแนบชื่อ AI โหมดที่กำลังใช้ เอกสารที่เปิดใช้อยู่ และวันที่เวลาให้อัตโนมัติ เห็นข้อความที่จะส่งก่อนกดส่งและแก้ไขได้ ถ้าผู้สร้างไม่ได้ตั้งค่าช่องทางไว้ จะมีปุ่มคัดลอกรายงานให้นำไปส่งช่องทางอื่นแทน</p>
+<h3>คำเตือน</h3>
+<p>โปรแกรมนี้ตอบจากเอกสารที่เปิดใช้และความรู้ทั่วไปที่ฝึกไว้เท่านั้น ไม่มี API Key ฝังอยู่ในโค้ด ถ้าไม่พบข้อมูลใกล้เคียงจะบอกว่าไม่พบ ไม่แต่งคำตอบเอง</p>
+<button class="popup-ok" id="helpOkBtn" type="button">เข้าใจแล้ว</button>
+</div>
+</div>
+<div class="popup-backdrop" id="updatePopup" hidden>
+<div class="popup" role="dialog" aria-modal="true" aria-labelledby="updateTitle">
+<div class="popup-head">
+<h2 id="updateTitle">เกี่ยวกับโปรแกรมและอัพเดท</h2>
+<button class="popup-x" id="updateCloseBtn" type="button" aria-label="ปิดวิธีอัพเดท">✕</button>
+</div>
+<p class="version-line" id="updateVersionLine" style="margin-top:12px">รุ่น …</p>
+<h3>บันทึกการเปลี่ยนแปลงของรุ่นนี้</h3>
+<div class="changelog-box" id="updateChangelogBox"></div>
+<h3>วิธีอัพเดทแบบง่าย</h3>
+<ol class="update-steps">
+<li>กด “สำรองข้อมูลผู้ใช้ก่อนอัพเดท” ในตั้งค่า แล้วคัดลอกหรือบันทึกไฟล์สำรองเก็บไว้ก่อน</li>
+<li>รับไฟล์โปรแกรมรุ่นใหม่จากผู้สร้าง แล้วนำไฟล์รุ่นใหม่มาวางแทนไฟล์เดิม (ชื่อไฟล์เดิม เช่น index.html)</li>
+<li>เปิดโปรแกรมรุ่นใหม่ เอกสารที่คุณเพิ่มเอง การตั้งค่า และ API Key ที่เก็บในเครื่องนี้ยังคงอยู่ เพราะชื่อที่เก็บข้อมูลคงที่ไม่เปลี่ยนตามเลขรุ่น</li>
+<li>ถ้าข้อมูลเดิมไม่แสดง กด “นำเข้าข้อมูลที่สำรองไว้” ในตั้งค่า วางข้อมูลสำรองจากขั้นที่ 1 แล้วกดยืนยันนำเข้ากลับ</li>
+<li>ตรวจเลขรุ่นในหัวข้อ “เกี่ยวกับโปรแกรมและอัพเดท” ว่าเป็นรุ่นใหม่แล้ว</li>
+</ol>
+<p id="updateLinkNote" style="margin-top:14px"></p>
+<button class="popup-ok" id="updateOkBtn" type="button">เข้าใจแล้ว</button>
+</div>
+</div>
+<div class="popup-backdrop" id="reportPopup" hidden>
+<div class="popup" role="dialog" aria-modal="true" aria-labelledby="reportTitle">
+<div class="popup-head">
+<h2 id="reportTitle">รายงานปัญหา</h2>
+<button class="popup-x" id="reportCloseBtn" type="button" aria-label="ปิดรายงานปัญหา">✕</button>
+</div>
+<p style="margin-top:10px">เล่าให้ผู้สร้างฟังสั้น ๆ ว่าเจออะไร โปรแกรมจะแนบชื่อ AI โหมดที่กำลังใช้ เอกสารที่เปิดใช้อยู่ และวันที่เวลาให้อัตโนมัติ</p>
+<label for="reportType">ประเภทปัญหา</label>
+<select id="reportType">
+<option>ตอบผิด</option>
+<option>ตอบไม่พบข้อมูล</option>
+<option>ใช้งานยาก</option>
+<option>โปรแกรมค้างหรือ error</option>
+<option>อื่น ๆ</option>
+</select>
+<label for="reportDetail">เล่าปัญหาที่เจอ</label>
+<textarea id="reportDetail" rows="3" placeholder="เช่น ถามวงเงินแล้วตอบเป็นตัวเลขของเอกสารอีกฉบับ"></textarea>
+<label for="reportQuestion">คำถามที่ถามแล้วมีปัญหา (ถ้ามี)</label>
+<input id="reportQuestion" type="text" placeholder="เช่น วงเงินเท่าไร?" autocomplete="off">
+<label for="reportPreview">ข้อความรายงานที่จะส่ง (แก้ไขได้)</label>
+<textarea id="reportPreview" rows="9"></textarea>
+<p class="report-hint">ตรวจข้อความด้านบนก่อนกดส่ง แก้ไขเองได้ทุกบรรทัด</p>
+<div id="reportSendBox"></div>
+<p class="report-status" id="reportStatus" aria-live="polite"></p>
+<button class="popup-ok" id="reportCancelBtn" type="button">ปิด ไม่ส่งตอนนี้</button>
+</div>
+</div>
+<script>
+var DATA = {"name":"ผู้ช่วยระเบียบจัดซื้อจัดจ้างภาครัฐ","purpose":"อ่านเอกสารจัดซื้อจัดจ้าง ตอบเรื่องวงเงิน วิธีจัดซื้อ และการส่งมอบ โดยอ้างอิงกรมบัญชีกลาง กระทรวงการคลัง","currentDocIndex":0,"docs":[{"label":"สายแลน · เอกสารตัวอย่างที่ 1","kind":"lan","text":"บันทึกข้อความ หน่วยงานตัวอย่าง\nหน่วยงาน: หน่วยงานตัวอย่าง\nวันที่: ๘ สิงหาคม ๒๕๖๖\nเรื่อง จ้างเหมาปรับปรุงสายแลนกองคลัง จำนวน 12 จุด\nรายการ: จ้างเหมาปรับปรุงสายแลนกองคลัง จำนวน 12 จุด\nวงเงิน 9,500 บาท\nราคากลาง 9,500 บาท\nวิธีจัดซื้อ: วิธีเฉพาะเจาะจง\nส่งมอบภายใน 5 วัน นับจากวันสั่งซื้อ\nผู้ตรวจรับ: เจ้าหน้าที่ผู้ได้รับมอบหมาย (ชื่อสมมติ)"},{"label":"ตู้เหล็ก · เอกสารตัวอย่างที่ 2","kind":"cabinet","text":"บันทึกข้อความ หน่วยงานตัวอย่าง\nหน่วยงาน: หน่วยงานตัวอย่าง\nเรื่อง ขออนุมัติจัดซื้อตู้เหล็ก จำนวน 1 ตู้\nรายการ: ตู้เหล็ก จำนวน 1 ตู้\nวงเงิน 6,000 บาท\nราคากลาง 6,000 บาท\nวิธีจัดซื้อ: วิธีเฉพาะเจาะจง\nเกณฑ์การพิจารณา: เกณฑ์ราคา\nส่งมอบภายใน 7 วัน นับจากวันสั่งซื้อ"}],"items":[{"question":"เอกสารนี้จัดซื้ออะไร","answer":"จ้างเหมาปรับปรุงสายแลนกองคลัง จำนวน 12 จุด","sourceLabel":"สายแลน · เอกสารตัวอย่างที่ 1","docIndex":0},{"question":"ผู้ตรวจรับคือใคร?","answer":"เจ้าหน้าที่ผู้ได้รับมอบหมาย (ชื่อสมมติ)","sourceLabel":"สายแลน · เอกสารตัวอย่างที่ 1","docIndex":0},{"question":"ส่งมอบกี่วัน และใครเป็นผู้ตรวจรับ","answer":"ส่งมอบภายใน 5 วัน และผู้ตรวจรับคือ พัทธนันท์ แก้วสุวรรณ","sourceLabel":"สายแลน · เอกสารตัวอย่างที่ 1","docIndex":0},{"question":"ผู้ตรวจรับคือใคร?","answer":"เจ้าหน้าที่ผู้ได้รับมอบหมาย (ชื่อสมมติ)","sourceLabel":"สายแลน · เอกสารตัวอย่างที่ 1","docIndex":0}],"general":[{"question":"วิธีเฉพาะเจาะจงใช้เมื่อไร","answer":"วิธีเฉพาะเจาะจงใช้ได้ในกรณีตามมาตรา 56 วรรคหนึ่ง (2) เช่น วงเงินไม่เกิน 500,000 บาทตามกฎกระทรวงข้อ 1 หรือกรณีจำเป็นเร่งด่วนและกรณีอื่นที่กฎหมายกำหนด ต้องบันทึกเหตุผลไว้ในเอกสารทุกครั้ง"},{"question":"วิธีเฉพาะเจาะจงเพราะวงเงิน ใช้ได้เมื่อวงเงินไม่เกินเท่าไร","answer":"ใช้วิธีเฉพาะเจาะจงเพราะวงเงินได้เมื่อวงเงินไม่เกิน 500,000 บาท ตามมาตรา 56 วรรคหนึ่ง (2) (ข) และกฎกระทรวงกำหนดวงเงินการจัดซื้อจัดจ้างพัสดุโดยวิธีเฉพาะเจาะจง ข้อ 1"},{"question":"วิธีประกาศเชิญชวนทั่วไปคืออะไร","answer":"วิธีประกาศเชิญชวนทั่วไปคือการประกาศให้ผู้ประกอบการทั่วไปยื่นข้อเสนอ เช่น e-bidding ใช้เมื่อวงเงินเกินเกณฑ์วิธีเฉพาะเจาะจงและไม่มีเหตุให้ใช้วิธีคัดเลือกหรือวิธีเฉพาะเจาะจง"},{"question":"วิธีคัดเลือกใช้เมื่อไร","answer":"วิธีคัดเลือกใช้เมื่อวิธีประกาศเชิญชวนทั่วไปใช้ไม่ได้ผล หรือมีผู้ประกอบการที่มีคุณสมบัติตรงตามเงื่อนไขจำนวนจำกัด ตามมาตรา 56 วรรคหนึ่ง (1) โดยเชิญผู้ประกอบการไม่น้อยกว่า 3 รายให้ยื่นข้อเสนอ เว้นแต่มีน้อยกว่านั้น"},{"question":"ราคากลางคืออะไร","answer":"ราคากลางคือราคาเพื่อใช้เป็นฐานในการเปรียบเทียบราคาที่ผู้ยื่นข้อเสนอเสนอไว้ คำนวณตามหลักเกณฑ์ที่คณะกรรมการราคากลางกำหนด และต้องประกาศเปิดเผยตามที่ระเบียบกำหนด"},{"question":"ผู้ตรวจรับพัสดุมีหน้าที่อะไร","answer":"ผู้ตรวจรับหรือคณะกรรมการตรวจรับพัสดุมีหน้าที่ตรวจรับพัสดุให้ถูกต้องครบถ้วนตามสัญญาหรือข้อตกลง ตรวจเอกสารการส่งมอบ และรายงานผลการตรวจรับให้หัวหน้าหน่วยงานทราบ"},{"question":"ระบบ e-GP คืออะไร","answer":"e-GP คือระบบจัดซื้อจัดจ้างภาครัฐด้วยอิเล็กทรอนิกส์ของกรมบัญชีกลาง ใช้บันทึกและประกาศข้อมูลการจัดซื้อจัดจ้างของหน่วยงานรัฐ ตั้งแต่แผนการจัดซื้อจัดจ้างจนถึงการบริหารสัญญา"},{"question":"ใบสั่งซื้อสั่งจ้างใช้แทนสัญญาได้เมื่อไร","answer":"ใบสั่งซื้อหรือใบสั่งจ้างใช้เป็นข้อตกลงแทนสัญญาได้ในกรณีวงเงินไม่เกิน 500,000 บาท หรือกรณีอื่นตามที่ระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐกำหนด"}],"report":{"email":"veerathai@gmail.com","messenger":"","line":""},"versionInfo":{"version":"1.0","date":"1 มกราคม 2570","changelog":"","updateUrl":""}};
+if (!DATA.general) DATA.general = [];
+if (!DATA.versionInfo) DATA.versionInfo = { version: "1.0", date: "", changelog: "", updateUrl: "" };
+var VERSION = DATA.versionInfo;
+function versionLabel(){
+  return "รุ่น " + (VERSION.version || "1.0") + (VERSION.date ? " · " + VERSION.date : "");
+}
+var mode = "doc";
+var qEl = document.getElementById("q");
+var resultEl = document.getElementById("result");
+var docBtnsEl = document.getElementById("docBtns");
+var docManageEl = document.getElementById("docManageList");
+var docNoteEl = document.getElementById("docNote");
+var chipsEl = document.getElementById("chips");
+var docBoxEl = document.getElementById("docBox");
+var modeNoteEl = document.getElementById("modeNote");
+var docStatusEl = document.getElementById("docStatus");
+/* Documents the user adds, on/off switches and deletions of built-in
+   documents are kept only on this machine (browser storage of this
+   standalone file). Nothing here is embedded in the distributed code. */
+/* fixed storage names: never include the version (or the AI name), so
+   replacing this file with a newer version keeps the user's documents,
+   settings and API key. Older name-based keys are read once as a
+   fallback and migrated to the fixed names. */
+var DOC_STORE_KEY = "ai-standalone-docs";
+var API_KEY_STORE = "ai-standalone-apikey";
+var GENERAL_STORE_KEY = "ai-standalone-general";
+function storedValue(fixedKey, legacySuffix){
+  try {
+    var value = window.localStorage.getItem(fixedKey);
+    if (value == null) {
+      value = window.localStorage.getItem(fixedKey + ":" + DATA.name);
+      if (value != null) window.localStorage.setItem(fixedKey, value);
+    }
+    return value;
+  } catch (e) { return null; }
+}
+function loadDocStore(){
+  try {
+    var raw = storedValue(DOC_STORE_KEY);
+    var parsed = raw ? JSON.parse(raw) : null;
+    if (parsed && typeof parsed === "object") {
+      return {
+        userDocs: Array.isArray(parsed.userDocs) ? parsed.userDocs : [],
+        disabled: parsed.disabled && typeof parsed.disabled === "object" ? parsed.disabled : {},
+        hidden: parsed.hidden && typeof parsed.hidden === "object" ? parsed.hidden : {}
+      };
+    }
+  } catch (e) { /* storage unavailable: documents live for this session only */ }
+  return { userDocs: [], disabled: {}, hidden: {} };
+}
+var docStore = loadDocStore();
+function saveDocStore(){
+  try { window.localStorage.setItem(DOC_STORE_KEY, JSON.stringify(docStore)); return true; }
+  catch (e) { return false; }
+}
+/* one button per document: the same label, or the same standard document
+   (สายแลน / ตู้เหล็ก), never appears twice */
+var docs = [];
+DATA.docs.forEach(function(d, i){
+  var duplicate = docs.some(function(x){
+    return x.label === d.label
+      || ((d.kind === "lan" || d.kind === "cabinet") && x.kind === d.kind);
+  });
+  if (duplicate) return;
+  docs.push({
+    id: "builtin-" + i, dataIndex: i, label: d.label, kind: d.kind, text: d.text,
+    builtin: true, enabled: !docStore.disabled[d.label], hidden: !!docStore.hidden[d.label]
+  });
+});
+docStore.userDocs.forEach(function(d){
+  if (!d || !d.label || !d.text) return;
+  if (docs.some(function(x){ return x.label === d.label; })) return;
+  docs.push({
+    id: d.id || ("user-" + docs.length), dataIndex: -1, label: d.label,
+    kind: "custom", text: d.text, builtin: false,
+    enabled: d.enabled !== false, hidden: false
+  });
+});
+function visibleDocs(){ return docs.filter(function(d){ return !d.hidden; }); }
+var current = -1;
+(function pickInitial(){
+  var wanted = DATA.docs.length
+    ? DATA.docs[Math.min(Math.max(DATA.currentDocIndex, 0), DATA.docs.length - 1)]
+    : null;
+  var idx = docs.findIndex(function(d){
+    return !d.hidden && d.enabled && wanted && d.label === wanted.label;
+  });
+  if (idx < 0) idx = docs.findIndex(function(d){ return !d.hidden && d.enabled; });
+  current = idx;
+})();
+function ensureCurrent(){
+  if (current >= 0 && docs[current] && !docs[current].hidden && docs[current].enabled) return;
+  current = docs.findIndex(function(d){ return !d.hidden && d.enabled; });
+}
+var REG = "อ้างอิงระเบียบ: พระราชบัญญัติการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐ มาตรา 56 วรรคหนึ่ง (2) (ข) ประกอบกฎกระทรวงกำหนดวงเงินการจัดซื้อจัดจ้างพัสดุโดยวิธีเฉพาะเจาะจง ข้อ 1 (กรมบัญชีกลาง กระทรวงการคลัง) — ใช้วิธีเฉพาะเจาะจงเพราะวงเงินได้เมื่อวงเงินไม่เกิน 500,000 บาท";
+function fmt(n){ return n.toLocaleString("th-TH"); }
+function thaiDigits(s){ return s.replace(/[๐-๙]/g, function(d){ return String("๐๑๒๓๔๕๖๗๘๙".indexOf(d)); }); }
+function linesOf(text){ return text.split("\n").map(function(l){ return l.trim(); }).filter(Boolean); }
+function moneyOnLine(text, label){
+  var line = linesOf(text).find(function(l){ return l.indexOf(label) >= 0; });
+  if (!line) return null;
+  var m = line.match(/([0-9][0-9,]*)\s*บาท/);
+  return m ? parseInt(m[1].replace(/,/g, ""), 10) : null;
+}
+function afterLabel(text, re){
+  var m = text.match(re);
+  return m ? m[1].trim() : "";
+}
+function extractDoc(text){
+  var deliverLine = linesOf(text).find(function(l){ return l.indexOf("ส่งมอบ") >= 0; }) || "";
+  var deliverM = deliverLine.match(/([0-9]+)\s*วัน/);
+  var qtyM = text.match(/จำนวน\s*([0-9][0-9,]*)\s*(จุด|ตู้|ชิ้น|เครื่อง|ชุด|รายการ)/);
+  var pointsM = text.match(/([0-9][0-9,]*)\s*จุด/);
+  var method = "";
+  if (text.indexOf("วิธีเฉพาะเจาะจง") >= 0) method = "วิธีเฉพาะเจาะจง";
+  else if (text.indexOf("ประกวดราคา") >= 0) method = "ประกวดราคา";
+  else if (text.indexOf("วิธีคัดเลือก") >= 0) method = "วิธีคัดเลือก";
+  return {
+    budget: moneyOnLine(text, "วงเงิน"),
+    median: moneyOnLine(text, "ราคากลาง"),
+    title: afterLabel(text, /เรื่อง\s*[:：]?\s*(.+)/),
+    item: afterLabel(text, /รายการ\s*[:：]\s*(.+)/),
+    org: afterLabel(text, /หน่วยงาน\s*[:：]\s*(.+)/),
+    docNo: afterLabel(text, /เลขที่หนังสือ\s*[:：]?\s*(.+)/) || afterLabel(text, /เลขหนังสือ\s*[:：]?\s*(.+)/),
+    date: afterLabel(text, /วันที่\s*[:：]\s*(.+)/),
+    criteria: afterLabel(text, /เกณฑ์การพิจารณา\s*[:：]?\s*(.+)/) || (text.indexOf("เกณฑ์ราคา") >= 0 ? "เกณฑ์ราคา" : ""),
+    inspector: afterLabel(text, /(?:ผู้ตรวจรับ|คณะกรรมการตรวจรับ(?:พัสดุ)?)\s*[:：]?\s*(.+)/),
+    deliverDays: deliverM ? deliverM[1] : "",
+    qty: qtyM ? qtyM[1] : "",
+    qtyUnit: qtyM ? qtyM[2] : "",
+    points: pointsM ? pointsM[1] : "",
+    method: method
+  };
+}
+function normalizeQ(s){
+  return thaiDigits(s).replace(/\s+/g, "").replace(/[?？!！.,;:]/g, "")
+    .replace(/เอกสารนี้/g, "").replace(/เอกสาร/g, "")
+    .replace(/สายแลน/g, "").replace(/ตู้เหล็ก/g, "");
+}
+function bigrams(s){
+  var set = {};
+  for (var i = 0; i + 1 < s.length; i++) set[s.slice(i, i + 2)] = true;
+  return set;
+}
+function similarity(a, b){
+  if (!a || !b) return 0;
+  if (a === b) return 1;
+  if (Math.min(a.length, b.length) >= 4 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0)) return 0.95;
+  var ba = bigrams(a), bb = bigrams(b), shared = 0, ka = Object.keys(ba), kb = Object.keys(bb);
+  ka.forEach(function(k){ if (bb[k]) shared++; });
+  if (!ka.length || !kb.length) return 0;
+  return (2 * shared) / (ka.length + kb.length);
+}
+function answerQuestion(qRaw){
+  var q = thaiDigits(qRaw.trim());
+  function has(){ for (var i = 0; i < arguments.length; i++) if (q.indexOf(arguments[i]) >= 0) return true; return false; }
+  var mentionedKind = q.indexOf("ตู้เหล็ก") >= 0 ? "cabinet" : q.indexOf("สายแลน") >= 0 ? "lan" : "";
+  var switched = false;
+  if (mentionedKind) {
+    var idx = docs.findIndex(function(d){ return !d.hidden && d.enabled && d.kind === mentionedKind; });
+    if (idx < 0) {
+      var closed = docs.some(function(d){ return d.kind === mentionedKind; });
+      return { conclusion: closed
+        ? "เอกสาร" + (mentionedKind === "cabinet" ? "ตู้เหล็ก" : "สายแลน") + "ถูกปิดใช้หรือถูกลบอยู่ จึงตอบจากเอกสารนั้นไม่ได้ และจะไม่ตอบจากเอกสารอื่นแทน เปิดใช้เอกสารนั้นก่อนแล้วถามใหม่"
+        : "ไม่พบเอกสาร" + (mentionedKind === "cabinet" ? "ตู้เหล็ก" : "สายแลน") + "ในข้อมูลที่ฝึกไว้ จึงตอบจากเอกสารอื่นแทนไม่ได้", evidence: [], source: "ไม่พบเอกสารต้นทางที่ถามถึง" };
+    }
+    if (idx !== current) { current = idx; switched = true; }
+  }
+  ensureCurrent();
+  var doc = current >= 0 ? docs[current] : null;
+  if (!doc) {
+    return { conclusion: "ยังไม่มีเอกสารที่เปิดใช้อยู่ จึงตอบจากเอกสารไม่ได้ กด “เพิ่มเอกสาร” เพื่อเพิ่มเอกสารของตัวเอง หรือเปิดใช้เอกสารที่มีอยู่ก่อน", evidence: ["โหมดไม่ใช้ API ตอบได้เฉพาะเอกสารที่เปิดใช้และความรู้ทั่วไปที่ฝึกไว้เท่านั้น"], source: "ยังไม่มีเอกสารที่เปิดใช้" };
+  }
+  var ex = doc ? extractDoc(doc.text) : extractDoc("");
+  var source = doc ? doc.label : "ไม่ระบุเอกสารต้นทาง";
+  function make(conclusion, evidence, regulation, src){
+    return { conclusion: conclusion, evidence: evidence || [], regulation: regulation || "", source: src || source, switched: switched };
+  }
+  var candidates = DATA.items.filter(function(t){
+    return (doc.builtin && t.docIndex === doc.dataIndex) || t.docIndex < 0;
+  });
+  var nq = normalizeQ(q);
+  var exact = candidates.find(function(t){ return normalizeQ(t.question) === nq && nq.length > 0; });
+  if (exact) return make(exact.answer, ["จากข้อมูลที่ฝึกไว้: " + exact.question], "", exact.sourceLabel);
+  if (has("เอกสารก่อน", "ก่อนหน้านี้", "ฉบับก่อน", "เอกสารเดิม")) {
+    return make(ex.budget != null
+      ? "ไม่มีเอกสารก่อนหน้าแยกต่างหากให้อ้างอิง ตอบจากเอกสารปัจจุบันเท่านั้น วงเงิน " + fmt(ex.budget) + " บาท"
+      : "ไม่มีเอกสารก่อนหน้าแยกต่างหากให้อ้างอิง และอ่านวงเงินจากเอกสารปัจจุบันไม่ได้", []);
+  }
+  if (has("ใช่ไหม", "ใช่หรือไม่", "จริงไหม")) {
+    var amountM = q.match(/([0-9][0-9,]*)\s*บาท/);
+    if (amountM && has("วงเงิน", "ราคากลาง")) {
+      var planted = parseInt(amountM[1].replace(/,/g, ""), 10);
+      var medianOnly = has("ราคากลาง") && !has("วงเงิน");
+      var real = medianOnly ? ex.median : ex.budget;
+      var label = medianOnly ? "ราคากลาง" : "วงเงิน";
+      if (real != null) return make((planted === real ? "ใช่ " : "ไม่ใช่ ") + label + "จริงในเอกสาร " + fmt(real) + " บาท", []);
+      return make("ไม่ใช่ อ่าน" + label + "จากเอกสารไม่ได้ จึงยืนยันตัวเลขในคำถามไม่ได้", []);
+    }
+    if (has("ผู้ตรวจรับ", "ตรวจรับ")) {
+      if (!ex.inspector) return make("ไม่ใช่ ผู้ตรวจรับ: ไม่ระบุในเอกสาร", []);
+      var core = ex.inspector.replace(/นางสาว|นาย|นาง/g, "").trim();
+      var mentioned = core.split(/\s+/).filter(Boolean).some(function(p){ return q.indexOf(p) >= 0; });
+      return make((mentioned ? "ใช่ ผู้ตรวจรับคือ " : "ไม่ใช่ ผู้ตรวจรับคือ ") + ex.inspector, []);
+    }
+  }
+  if (has("ประกวดราคา", "ประกาศเชิญชวน", "เชิญชวนทั่วไป")) {
+    var bidLine = doc ? linesOf(doc.text).find(function(l){
+      return (l.indexOf("ประกวดราคา") >= 0 || l.indexOf("ประกาศเชิญชวน") >= 0) && l.indexOf("ไม่") < 0;
+    }) : "";
+    if (bidLine) return make("พบการประกวดราคาหรือประกาศเชิญชวนในเอกสาร", [bidLine]);
+    return make("ไม่พบการประกวดราคาหรือประกาศเชิญชวนในเอกสารนี้",
+      ex.method ? ["เอกสารระบุ" + ex.method] : []);
+  }
+  var isProcDoc = doc && (doc.kind === "lan" || doc.kind === "cabinet" || ex.method);
+  if (isProcDoc && has("เฉพาะเจาะจง", "เพดาน", "เกณฑ์วงเงิน", "ทำไมใช้วิธี", "ระเบียบ")) {
+    if (has("ไม่เกินเท่าไร", "เพดานเท่าไร", "เกณฑ์วงเงินเท่าไร")) {
+      return make("ใช้วิธีเฉพาะเจาะจงเพราะวงเงินได้เมื่อวงเงินไม่เกิน 500,000 บาท",
+        ex.budget != null ? ["วงเงินเอกสารจริง: " + fmt(ex.budget) + " บาท (แยกจากเพดาน 500,000 บาท)"] : [], REG);
+    }
+    var hypoM = q.match(/([0-9][0-9,]*)\s*บาท/);
+    if (hypoM && has("ถ้า", "สมมติ")) {
+      var hypo = parseInt(hypoM[1].replace(/,/g, ""), 10);
+      return make(hypo <= 500000
+        ? "ได้ เพราะวงเงินสมมติ " + fmt(hypo) + " บาท ไม่เกินเพดาน 500,000 บาท"
+        : "ไม่ได้ เพราะวงเงินสมมติ " + fmt(hypo) + " บาท เกินเพดาน 500,000 บาท",
+        ex.budget != null ? ["วงเงินเอกสารจริง: " + fmt(ex.budget) + " บาท (แยกจากตัวเลขสมมติในคำถาม)"] : [], REG);
+    }
+    if (ex.budget != null) {
+      return make(ex.budget <= 500000
+        ? "ใช้วิธีเฉพาะเจาะจงได้ เพราะวงเงินในเอกสาร " + fmt(ex.budget) + " บาท ไม่เกินเพดาน 500,000 บาท"
+        : "วงเงินในเอกสาร " + fmt(ex.budget) + " บาท เกินเพดาน 500,000 บาท จึงใช้วิธีเฉพาะเจาะจงตามเกณฑ์วงเงินนี้ไม่ได้",
+        ["วงเงินเอกสารจริง: " + fmt(ex.budget) + " บาท"].concat(
+          ex.median != null ? ["ราคากลางเอกสารจริง: " + fmt(ex.median) + " บาท (แยกจากวงเงิน)"] : []), REG);
+    }
+    return make("อ่านวงเงินจากเอกสารไม่ได้ จึงยังสรุปไม่ได้ว่าใช้วิธีเฉพาะเจาะจงได้หรือไม่", [], REG);
+  }
+  var wantsItem = has("ซื้ออะไร", "จ้างทำอะไร", "จ้างอะไร", "จัดซื้ออะไร", "รายการคืออะไร");
+  var wantsQty = has("จำนวนเท่าไร", "กี่จุด", "กี่ตู้", "กี่ชิ้น", "กี่เครื่อง", "กี่ชุด", "จำนวนกี่");
+  var wantsBudget = has("วงเงิน") && has("เท่าไร", "กี่บาท");
+  var wantsDeliver = has("ส่งมอบ", "ส่งของ") && has("กี่วัน", "ภายในกี่วัน");
+  var wantsInspector = has("ผู้ตรวจรับ", "ใครตรวจ");
+  var wantsMedian = has("ราคากลาง");
+  var partCount = [wantsItem, wantsQty, wantsBudget, wantsDeliver, wantsInspector, wantsMedian].filter(Boolean).length;
+  if (doc && partCount >= 2) {
+    var parts = [];
+    if (wantsItem) parts.push(ex.item ? "รายการ: " + ex.item : ex.title ? "เรื่อง: " + ex.title : "รายการ: ไม่ระบุในเอกสาร");
+    if (wantsQty) {
+      var qtyText = ex.qty ? ex.qty + " " + ex.qtyUnit : ex.points ? ex.points + " จุด" : "";
+      if (!qtyText) parts.push("จำนวน: ไม่ระบุในเอกสาร");
+      else if (ex.item.indexOf(qtyText) < 0) parts.push("จำนวน " + qtyText);
+    }
+    if (wantsBudget) parts.push(ex.budget != null ? "วงเงิน " + fmt(ex.budget) + " บาท" : "วงเงิน: ไม่ระบุในเอกสาร");
+    if (wantsMedian) parts.push(ex.median != null ? "ราคากลาง " + fmt(ex.median) + " บาท" : "ราคากลาง: ไม่ระบุในเอกสาร");
+    if (wantsDeliver) parts.push(ex.deliverDays ? "ส่งมอบภายใน " + ex.deliverDays + " วัน" : "กำหนดส่งมอบ: ไม่ระบุในเอกสาร");
+    if (wantsInspector) parts.push(ex.inspector ? "ผู้ตรวจรับคือ " + ex.inspector : "ผู้ตรวจรับ: ไม่ระบุในเอกสาร");
+    return make(parts.join(" · "), []);
+  }
+  if (doc && has("หัวเรื่อง", "ชื่อเรื่อง", "ตรงเนื้อ", "ตรงกับเนื้อ")) {
+    var ev = [];
+    if (ex.title) ev.push("เรื่อง: " + ex.title);
+    if (ex.item) ev.push("รายการ: " + ex.item);
+    return make("ไม่พบจุดไม่ตรงจากข้อมูลที่อ่านได้", ev.length ? ev : ["อ่านหัวเรื่องจากเอกสารไม่ได้"]);
+  }
+  if (doc && has("ราคากลาง")) {
+    return ex.median != null
+      ? make("ราคากลางในเอกสาร " + fmt(ex.median) + " บาท",
+          ex.budget != null ? ["วงเงินเอกสารจริง: " + fmt(ex.budget) + " บาท (แยกจากราคากลาง)"] : [])
+      : make("ราคากลาง: ไม่ระบุในเอกสาร", []);
+  }
+  if (doc && has("วงเงิน", "งบประมาณ", "จำนวนเงิน")) {
+    return ex.budget != null
+      ? make("วงเงินในเอกสาร " + fmt(ex.budget) + " บาท",
+          ex.median != null ? ["ราคากลางเอกสารจริง: " + fmt(ex.median) + " บาท (แยกจากวงเงิน)"] : [])
+      : make("วงเงิน: ไม่ระบุในเอกสาร", ["ตัวเลขอื่นในเอกสาร เช่น เลขที่หนังสือ ไม่ใช่วงเงิน จึงไม่นำมาใช้แทน"]);
+  }
+  if (doc && (has("ส่งมอบ", "ส่งของ") || (has("กี่วัน") && (doc.kind === "lan" || doc.kind === "cabinet")))) {
+    return ex.deliverDays
+      ? make("ส่งมอบภายใน " + ex.deliverDays + " วัน", ex.item ? ["รายการ: " + ex.item] : [])
+      : make("กำหนดส่งมอบ: ไม่ระบุในเอกสาร", []);
+  }
+  if (doc && has("ผู้ตรวจรับ", "ตรวจรับ", "ใครตรวจ")) {
+    return ex.inspector
+      ? make("ผู้ตรวจรับคือ " + ex.inspector, [])
+      : make("ผู้ตรวจรับ: ไม่ระบุในเอกสาร", []);
+  }
+  if (doc && has("เลขที่หนังสือ", "เลขหนังสือ", "เลขที่เอกสาร")) {
+    if (doc.kind === "lan" || doc.kind === "cabinet") {
+      return make("เอกสารตัวอย่างไม่ได้ระบุเลขหนังสือ", []);
+    }
+    return ex.docNo
+      ? make("เลขหนังสือ " + ex.docNo, ex.org ? ["หน่วยงาน: " + ex.org] : [])
+      : make("เลขหนังสือ: ไม่ระบุในเอกสาร", []);
+  }
+  if (doc && has("เกณฑ์ราคา", "เกณฑ์การพิจารณา")) {
+    return ex.criteria
+      ? make("เกณฑ์การพิจารณา: " + ex.criteria, [])
+      : make("เกณฑ์การพิจารณา: ไม่ระบุในเอกสาร", []);
+  }
+  if (doc && has("รายการ", "จัดซื้ออะไร", "ซื้ออะไร", "จำนวนเท่าไร", "กี่จุด", "กี่ตู้", "กี่ชิ้น", "กี่เครื่อง", "กี่ชุด")) {
+    if (ex.item) {
+      var qText = ex.qty ? ex.qty + " " + ex.qtyUnit : ex.points ? ex.points + " จุด" : "";
+      return make(ex.item, qText && ex.item.indexOf(qText) < 0 ? ["จำนวน " + qText] : []);
+    }
+    if (ex.title) return make(ex.title, []);
+    return make("รายการ: ไม่ระบุในเอกสาร", []);
+  }
+  if (doc && has("วิธีจัดซื้อ", "วิธีจัดจ้าง", "ใช้วิธีอะไร")) {
+    return ex.method
+      ? make("เอกสารระบุ" + ex.method, ex.budget != null ? ["วงเงินเอกสารจริง: " + fmt(ex.budget) + " บาท"] : [])
+      : make("วิธีจัดซื้อ: ไม่ระบุในเอกสาร", []);
+  }
+  var best = null, bestScore = 0;
+  candidates.forEach(function(t){
+    var score = similarity(nq, normalizeQ(t.question));
+    if (score > bestScore) { bestScore = score; best = t; }
+  });
+  if (best && bestScore >= 0.42) {
+    return make(best.answer, ["จากข้อมูลที่ฝึกไว้: " + best.question], "", best.sourceLabel);
+  }
+  if (doc) {
+    var tokens = q.replace(/[?？]/g, "").split(/\s+/).filter(function(t){ return t.length > 2; });
+    var hit = linesOf(doc.text).find(function(l){
+      return tokens.some(function(tok){ return l.indexOf(tok) >= 0; });
+    });
+    if (!hit && nq.length >= 6) {
+      /* Thai has no spaces between words, so also match 4-character
+         chunks of the question against each document line */
+      var chunks = [];
+      for (var ci = 0; ci + 4 <= nq.length; ci++) {
+        var chunk = nq.slice(ci, ci + 4);
+        if (chunks.indexOf(chunk) < 0) chunks.push(chunk);
+      }
+      var bestLine = "", bestHits = 0;
+      linesOf(doc.text).forEach(function(l){
+        var nl = l.replace(/\s+/g, "");
+        var hits = chunks.filter(function(c){ return nl.indexOf(c) >= 0; }).length;
+        if (hits > bestHits) { bestHits = hits; bestLine = l; }
+      });
+      if (bestLine && bestHits >= 2 && bestHits / chunks.length >= 0.25) hit = bestLine;
+    }
+    if (hit) return make(hit, ["จากเอกสารต้นฉบับที่ฝังไว้ในโปรแกรม"]);
+  }
+  return make("ไม่พบในเอกสารนี้ จึงตอบไม่ได้ และจะไม่แต่งเติม",
+    ["ลองถามด้วยคำที่อยู่ในเอกสาร เลือกเอกสารด้านบนให้ตรงกับเรื่องที่ถาม หรือกด “เพิ่มเอกสาร” เพื่อเพิ่มเอกสารที่มีข้อมูลเรื่องนี้",
+     "โหมดไม่ใช้ API ตอบได้เฉพาะเอกสารที่เปิดใช้และความรู้ทั่วไปที่ฝึกไว้เท่านั้น ถ้าอยากถามเรื่องใหม่นอกเหนือจากนั้น ต้องใช้ API Key ของผู้ใช้เอง ถ้าไม่มี API Key จะบอกว่าไม่พบแบบนี้เสมอ"]);
+}
+var pendingDeleteId = "";
+function syncDocStore(){
+  docStore.userDocs = docs.filter(function(d){ return !d.builtin; }).map(function(d){
+    return { id: d.id, label: d.label, text: d.text, enabled: d.enabled };
+  });
+  docStore.disabled = {};
+  docStore.hidden = {};
+  docs.forEach(function(d){
+    if (!d.builtin) return;
+    if (!d.enabled) docStore.disabled[d.label] = true;
+    if (d.hidden) docStore.hidden[d.label] = true;
+  });
+  return saveDocStore();
+}
+function renderDocs(){
+  ensureCurrent();
+  docBtnsEl.textContent = "";
+  docManageEl.textContent = "";
+  var list = visibleDocs();
+  if (!list.length) {
+    docNoteEl.textContent = "ไม่มีเอกสารเหลืออยู่ เปิดส่วน “จัดการเอกสาร” ด้านล่างเพื่อเพิ่มเอกสารของตัวเอง หรือคืนเอกสารตั้งต้น";
+  }
+  docs.forEach(function(d, i){
+    if (d.hidden) return;
+    /* main screen: one clear pill per enabled document */
+    if (d.enabled) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "doc-btn" + (i === current ? " active" : "");
+      b.textContent = (i === current ? "✓ " : "") + d.label;
+      b.setAttribute("aria-pressed", i === current ? "true" : "false");
+      b.setAttribute("aria-label", "ใช้เอกสาร " + d.label + " ตอบ" + (i === current ? " (กำลังใช้อยู่)" : ""));
+      b.addEventListener("click", function(){
+        current = i;
+        docStatusEl.textContent = "เปลี่ยนเอกสารที่ใช้ตอบเป็น “" + d.label + "” แล้ว";
+        renderDocs();
+        renderChips();
+        showPlaceholder();
+      });
+      docBtnsEl.appendChild(b);
+    }
+    /* folded management list: on/off switch and delete for every document */
+    var row = document.createElement("div");
+    row.className = "doc-row";
+    var nameEl = document.createElement("span");
+    nameEl.className = "doc-name";
+    nameEl.textContent = d.label + (i === current ? " (กำลังใช้อยู่)" : "") + (d.enabled ? "" : " (ปิดใช้อยู่)");
+    row.appendChild(nameEl);
+    var toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "small-btn " + (d.enabled ? "on" : "off");
+    toggle.textContent = d.enabled ? "เปิดใช้อยู่" : "ปิดอยู่ กดเปิดใช้";
+    toggle.setAttribute("aria-pressed", d.enabled ? "true" : "false");
+    toggle.setAttribute("aria-label", (d.enabled ? "ปิดใช้เอกสาร " : "เปิดใช้เอกสาร ") + d.label);
+    toggle.addEventListener("click", function(){
+      d.enabled = !d.enabled;
+      if (d.enabled) current = i;
+      ensureCurrent();
+      var saved = syncDocStore();
+      docStatusEl.textContent = (d.enabled
+        ? "เปิดใช้เอกสาร “" + d.label + "” แล้ว ใช้ตอบได้ทันที"
+        : "ปิดใช้เอกสาร “" + d.label + "” แล้ว จะไม่ถูกใช้ตอบจนกว่าจะเปิดใช้ใหม่")
+        + (saved ? "" : " (เครื่องนี้บันทึกการตั้งค่าไว้ไม่ได้ จะจำไว้เฉพาะครั้งนี้)");
+      renderDocs();
+      renderChips();
+      showPlaceholder();
+    });
+    row.appendChild(toggle);
+    var del = document.createElement("button");
+    del.type = "button";
+    del.className = "danger-btn";
+    del.textContent = "ลบเอกสาร";
+    del.setAttribute("aria-label", "ลบเอกสาร " + d.label);
+    del.addEventListener("click", function(){
+      pendingDeleteId = d.id;
+      document.getElementById("docConfirmText").textContent =
+        "ยืนยันลบเอกสาร “" + d.label + "” หรือไม่ ลบแล้วเอกสารนี้จะไม่ถูกใช้ตอบอีก"
+        + (d.builtin ? " (เป็นเอกสารตั้งต้น คืนกลับได้ด้วยปุ่มคืนเอกสารตั้งต้น)" : " และเนื้อหาที่เพิ่มไว้ในเครื่องนี้จะหายไป");
+      document.getElementById("docConfirm").hidden = false;
+    });
+    row.appendChild(del);
+    docManageEl.appendChild(row);
+  });
+  if (list.length) {
+    docNoteEl.textContent = current >= 0
+      ? "กำลังใช้เอกสาร: " + docs[current].label
+      : "ยังไม่มีเอกสารที่เปิดใช้อยู่ เปิดใช้ได้ในส่วน “จัดการเอกสาร” ด้านล่าง";
+  }
+  var restoreBox = document.getElementById("restoreBox");
+  restoreBox.textContent = "";
+  if (docs.some(function(d){ return d.builtin && d.hidden; })) {
+    var restore = document.createElement("button");
+    restore.type = "button";
+    restore.className = "small-btn";
+    restore.style.marginTop = "12px";
+    restore.textContent = "คืนเอกสารตั้งต้นที่ลบไป";
+    restore.addEventListener("click", function(){
+      docs.forEach(function(d){ if (d.builtin) d.hidden = false; });
+      ensureCurrent();
+      syncDocStore();
+      docStatusEl.textContent = "คืนเอกสารตั้งต้นกลับมาแล้ว เปิดใช้เอกสารที่ต้องการได้เลย";
+      renderDocs();
+      renderChips();
+      showPlaceholder();
+    });
+    restoreBox.appendChild(restore);
+  }
+}
+/* general-knowledge items the user brought back through a backup import,
+   kept under the fixed storage name; embedded items always win on the
+   same question so a newer version's knowledge is never clobbered */
+var userGeneral = [];
+try {
+  var savedGeneral = JSON.parse(window.localStorage.getItem(GENERAL_STORE_KEY) || "[]");
+  if (Array.isArray(savedGeneral)) {
+    userGeneral = savedGeneral.filter(function(g){ return g && g.question && g.answer; });
+  }
+} catch (e) { userGeneral = []; }
+function effectiveGeneral(){
+  var seen = {};
+  var out = [];
+  DATA.general.concat(userGeneral).forEach(function(g){
+    var key = normalizeQ(g.question);
+    if (!key || seen[key]) return;
+    seen[key] = true;
+    out.push(g);
+  });
+  return out;
+}
+function saveUserGeneral(){
+  try { window.localStorage.setItem(GENERAL_STORE_KEY, JSON.stringify(userGeneral)); return true; }
+  catch (e) { return false; }
+}
+function answerGeneral(qRaw){
+  var nq = normalizeQ(qRaw.trim());
+  var best = null, bestScore = 0;
+  effectiveGeneral().forEach(function(item){
+    var score = Math.max(
+      similarity(nq, normalizeQ(item.question)),
+      similarity(nq, normalizeQ(item.answer)) * 0.8
+    );
+    if (score > bestScore) { bestScore = score; best = item; }
+  });
+  if (best && bestScore >= 0.35) {
+    return {
+      conclusion: best.answer,
+      evidence: ["จากคลังความรู้ทั่วไปที่ฝึกไว้: " + best.question],
+      source: "ความรู้ทั่วไปที่ฝึกไว้ ไม่ใช่ข้อมูลจากเอกสารฉบับใด"
+    };
+  }
+  return {
+    conclusion: "ไม่พบในคลังความรู้ทั่วไปที่ฝึกไว้ จึงตอบเรื่องนี้ไม่ได้ และจะไม่แต่งคำตอบเอง",
+    evidence: [
+      "โหมดไม่ใช้ API ตอบได้เฉพาะเอกสารที่เปิดใช้และความรู้ทั่วไปที่ฝึกไว้เท่านั้น",
+      "ถ้าอยากถามเรื่องใหม่นอกเหนือจากนั้น ต้องใช้ API Key ของผู้ใช้เองเชื่อมต่อ API ก่อน ถ้าไม่มี API Key โปรแกรมจะบอกว่าไม่พบแบบนี้เสมอ"
+    ],
+    source: "ความรู้ทั่วไปที่ฝึกไว้ ไม่ใช่ข้อมูลจากเอกสารฉบับใด"
+  };
+}
+function setMode(next){
+  mode = next;
+  var docBtn = document.getElementById("modeDocBtn");
+  var genBtn = document.getElementById("modeGeneralBtn");
+  docBtn.className = "mode-btn" + (mode === "doc" ? " active" : "");
+  genBtn.className = "mode-btn" + (mode === "general" ? " active" : "");
+  docBtn.setAttribute("aria-pressed", mode === "doc" ? "true" : "false");
+  genBtn.setAttribute("aria-pressed", mode === "general" ? "true" : "false");
+  docBoxEl.style.display = mode === "doc" ? "" : "none";
+  modeNoteEl.textContent = mode === "doc"
+    ? "● โหมดตอบจากเอกสาร — ตอบจากเอกสารที่เลือกเท่านั้น"
+    : "● โหมดถามทั่วไปโดยตรง — ตอบจากคลังความรู้ทั่วไปที่ฝึกไว้ (" + DATA.general.length + " รายการ) ไม่ใช่ข้อมูลจากเอกสาร";
+  qEl.placeholder = mode === "doc" ? "เช่น วงเงินเท่าไร?" : "เช่น วิธีเฉพาะเจาะจงใช้เมื่อไร?";
+  renderChips();
+  showPlaceholder();
+}
+function renderChips(){
+  chipsEl.textContent = "";
+  var doc = current >= 0 ? docs[current] : null;
+  var suggestions = [];
+  if (mode === "general") {
+    DATA.general.slice(0, 4).forEach(function(t){ suggestions.push(t.question); });
+  } else if (doc && (doc.kind === "lan" || doc.kind === "cabinet")) {
+    suggestions = ["วงเงินเท่าไร?", "ส่งมอบกี่วัน?", "ผู้ตรวจรับคือใคร?", "ทำไมใช้วิธีเฉพาะเจาะจงได้?"];
+  } else if (doc && doc.builtin) {
+    DATA.items.filter(function(t){ return t.docIndex === doc.dataIndex || t.docIndex < 0; })
+      .slice(0, 4).forEach(function(t){ suggestions.push(t.question); });
+  }
+  suggestions.forEach(function(s){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip";
+    b.textContent = s;
+    b.addEventListener("click", function(){ qEl.value = s; ask(); });
+    chipsEl.appendChild(b);
+  });
+}
+function showPlaceholder(){
+  resultEl.textContent = "";
+  var p = document.createElement("p");
+  p.className = "placeholder";
+  p.textContent = mode === "general"
+    ? "คำตอบจะแสดงตรงนี้ พร้อมบอกว่าเป็นความรู้ทั่วไป"
+    : "คำตอบจะแสดงตรงนี้ พร้อมอ้างอิงเอกสารต้นทาง";
+  resultEl.appendChild(p);
+}
+function showAnswer(ans){
+  resultEl.textContent = "";
+  var c = document.createElement("p");
+  c.className = "conclusion";
+  c.textContent = ans.conclusion;
+  resultEl.appendChild(c);
+  if (ans.evidence && ans.evidence.length) {
+    var ul = document.createElement("ul");
+    ul.className = "evidence";
+    ans.evidence.forEach(function(line){
+      var li = document.createElement("li");
+      li.textContent = line;
+      ul.appendChild(li);
+    });
+    resultEl.appendChild(ul);
+  }
+  if (ans.regulation) {
+    var r = document.createElement("div");
+    r.className = "regulation";
+    r.textContent = ans.regulation;
+    resultEl.appendChild(r);
+  }
+  var s = document.createElement("p");
+  s.className = "source";
+  s.textContent = ans.source.indexOf("ความรู้ทั่วไป") === 0
+    ? "อ้างอิง: " + ans.source
+    : "อ้างอิงเอกสารต้นทาง: " + ans.source;
+  resultEl.appendChild(s);
+}
+function ask(){
+  var q = qEl.value.trim();
+  if (!q) {
+    showAnswer({
+      conclusion: mode === "general" ? "พิมพ์คำถามก่อน เช่น วิธีเฉพาะเจาะจงใช้เมื่อไร?" : "พิมพ์คำถามก่อน เช่น วงเงินเท่าไร?",
+      evidence: [],
+      source: mode === "general"
+        ? "ความรู้ทั่วไปที่ฝึกไว้ ไม่ใช่ข้อมูลจากเอกสารฉบับใด"
+        : current >= 0 ? docs[current].label : "ยังไม่มีเอกสารที่เปิดใช้"
+    });
+    return;
+  }
+  if (mode === "general") { showAnswer(answerGeneral(q)); return; }
+  var ans = answerQuestion(q);
+  if (ans.switched) { renderDocs(); renderChips(); }
+  showAnswer(ans);
+}
+document.getElementById("askBtn").addEventListener("click", ask);
+qEl.addEventListener("keydown", function(e){ if (e.key === "Enter") ask(); });
+document.getElementById("modeDocBtn").addEventListener("click", function(){ setMode("doc"); });
+document.getElementById("modeGeneralBtn").addEventListener("click", function(){ setMode("general"); });
+var helpPopupEl = document.getElementById("helpPopup");
+function openHelp(){ helpPopupEl.hidden = false; document.getElementById("helpOkBtn").focus(); }
+function closeHelp(){ helpPopupEl.hidden = true; document.getElementById("helpBtn").focus(); }
+document.getElementById("helpBtn").addEventListener("click", openHelp);
+document.getElementById("helpCloseBtn").addEventListener("click", closeHelp);
+document.getElementById("helpOkBtn").addEventListener("click", closeHelp);
+helpPopupEl.addEventListener("click", function(e){ if (e.target === helpPopupEl) closeHelp(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !helpPopupEl.hidden) closeHelp(); });
+document.getElementById("addDocBtn").addEventListener("click", function(){
+  var form = document.getElementById("addDocForm");
+  form.hidden = !form.hidden;
+  if (!form.hidden) document.getElementById("newDocName").focus();
+});
+document.getElementById("cancelDocBtn").addEventListener("click", function(){
+  document.getElementById("addDocForm").hidden = true;
+  docStatusEl.textContent = "ยกเลิกการเพิ่มเอกสารแล้ว ไม่มีอะไรเปลี่ยนแปลง";
+});
+document.getElementById("saveDocBtn").addEventListener("click", function(){
+  var name = document.getElementById("newDocName").value.trim();
+  var text = document.getElementById("newDocText").value.trim();
+  if (!name || !text) {
+    docStatusEl.textContent = "กรุณาใส่ชื่อเอกสารและวางเนื้อหาเอกสารให้ครบก่อนบันทึก ยังไม่ได้บันทึกอะไร";
+    return;
+  }
+  if (docs.some(function(d){ return !d.hidden && d.label === name; })) {
+    docStatusEl.textContent = "มีเอกสารชื่อ “" + name + "” อยู่แล้ว กรุณาใช้ชื่ออื่น เพื่อไม่ให้ปุ่มเอกสารซ้ำกัน ยังไม่ได้บันทึกอะไร";
+    return;
+  }
+  var newDoc = {
+    id: "user-" + Date.now(), dataIndex: -1, label: name, kind: "custom",
+    text: text, builtin: false, enabled: true, hidden: false
+  };
+  docs.push(newDoc);
+  current = docs.length - 1;
+  var saved = syncDocStore();
+  document.getElementById("newDocName").value = "";
+  document.getElementById("newDocText").value = "";
+  document.getElementById("addDocForm").hidden = true;
+  docStatusEl.textContent = "เพิ่มเอกสาร “" + name + "” แล้ว เปิดใช้และเลือกเป็นเอกสารที่ใช้ตอบให้ทันที ถามจากเอกสารนี้ได้เลย"
+    + (saved ? " บันทึกไว้ในเครื่องนี้แล้ว เปิดโปรแกรมครั้งหน้าจะยังอยู่" : " แต่เครื่องนี้บันทึกไว้ไม่ได้ จะใช้ได้เฉพาะครั้งนี้");
+  renderDocs();
+  renderChips();
+  showPlaceholder();
+});
+document.getElementById("cancelDeleteDocBtn").addEventListener("click", function(){
+  pendingDeleteId = "";
+  document.getElementById("docConfirm").hidden = true;
+  docStatusEl.textContent = "ยกเลิกแล้ว ไม่ได้ลบเอกสารใด";
+});
+document.getElementById("confirmDeleteDocBtn").addEventListener("click", function(){
+  var idx = docs.findIndex(function(d){ return d.id === pendingDeleteId; });
+  document.getElementById("docConfirm").hidden = true;
+  pendingDeleteId = "";
+  if (idx < 0) return;
+  var label = docs[idx].label;
+  if (docs[idx].builtin) docs[idx].hidden = true;
+  else docs.splice(idx, 1);
+  ensureCurrent();
+  var saved = syncDocStore();
+  docStatusEl.textContent = "ลบเอกสาร “" + label + "” แล้ว จะไม่ถูกใช้ตอบอีก"
+    + (saved ? "" : " (เครื่องนี้บันทึกการลบไว้ไม่ได้ จะจำไว้เฉพาะครั้งนี้)");
+  renderDocs();
+  renderChips();
+  showPlaceholder();
+});
+function refreshApiKeyStatus(message){
+  var status = document.getElementById("apiKeyStatus");
+  if (message) { status.textContent = message; return; }
+  var has = false;
+  try { has = !!storedValue(API_KEY_STORE); } catch (e) { has = false; }
+  status.textContent = has
+    ? "มี API Key เก็บไว้ในเครื่องนี้แล้ว (ไม่แสดงตัวคีย์) คีย์ไม่ได้ฝังอยู่ในโค้ดที่แจก โปรแกรมรุ่นนี้ยังไม่ส่งคีย์ออกไปไหน จึงยังตอบได้เฉพาะเอกสารที่เปิดใช้และความรู้ทั่วไปที่ฝึกไว้"
+    : "ยังไม่มี API Key ในเครื่องนี้ โปรแกรมจึงตอบได้เฉพาะเอกสารที่เปิดใช้และความรู้ทั่วไปที่ฝึกไว้ ถ้าถามเรื่องใหม่นอกเหนือจากนั้นจะบอกว่าไม่พบ ไม่แต่งคำตอบเอง";
+}
+document.getElementById("saveApiKeyBtn").addEventListener("click", function(){
+  var input = document.getElementById("apiKeyInput");
+  var value = input.value.trim();
+  if (!value) {
+    refreshApiKeyStatus("ยังไม่ได้ใส่ API Key กรุณาวางคีย์ของตัวเองก่อนกดบันทึก ยังไม่มีอะไรถูกเก็บ");
+    return;
+  }
+  try {
+    window.localStorage.setItem(API_KEY_STORE, value);
+    input.value = "";
+    refreshApiKeyStatus("บันทึก API Key ไว้เฉพาะในเครื่องนี้แล้ว ไม่ได้ฝังอยู่ในโค้ดที่แจก และโปรแกรมรุ่นนี้ยังไม่ส่งคีย์ออกไปไหน การถามเรื่องใหม่นอกคลังที่ฝึกไว้ต้องเชื่อมต่อ API ก่อนจึงจะตอบได้");
+  } catch (e) {
+    refreshApiKeyStatus("เครื่องนี้เก็บ API Key ไว้ไม่ได้ จึงยังไม่มีคีย์ถูกบันทึก โปรแกรมจะตอบเฉพาะเอกสารที่เปิดใช้และความรู้ทั่วไปที่ฝึกไว้ และบอกว่าไม่พบเมื่อถามเรื่องใหม่");
+  }
+});
+document.getElementById("clearApiKeyBtn").addEventListener("click", function(){
+  try { window.localStorage.removeItem(API_KEY_STORE); } catch (e) { /* nothing stored */ }
+  document.getElementById("apiKeyInput").value = "";
+  refreshApiKeyStatus("ลบ API Key ออกจากเครื่องนี้แล้ว โปรแกรมจะตอบเฉพาะเอกสารที่เปิดใช้และความรู้ทั่วไปที่ฝึกไว้ ถ้าถามเรื่องใหม่จะบอกว่าไม่พบ ไม่แต่งคำตอบเอง");
+});
+/* ---- report a problem back to the creator ----
+   Send buttons exist only for channels the creator configured; a blank
+   channel means no button. Email and LINE open with the report text
+   already filled in, Messenger cannot prefill so the text is copied
+   first and the user pastes it into the chat that opens. */
+var REPORT = DATA.report || { email: "veerathai@gmail.com", messenger: "", line: "" };
+var reportPopupEl = document.getElementById("reportPopup");
+var reportTypeEl = document.getElementById("reportType");
+var reportDetailEl = document.getElementById("reportDetail");
+var reportQuestionEl = document.getElementById("reportQuestion");
+var reportPreviewEl = document.getElementById("reportPreview");
+var reportSendBoxEl = document.getElementById("reportSendBox");
+var reportStatusEl = document.getElementById("reportStatus");
+var reportEdited = false;
+function buildReportText(){
+  var enabled = docs.filter(function(d){ return !d.hidden && d.enabled; })
+    .map(function(d){ return d.label; });
+  var when = "";
+  try {
+    when = new Date().toLocaleString("th-TH", {
+      day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit"
+    });
+  } catch (e) { when = new Date().toString(); }
+  var lines = [
+    "รายงานปัญหาการใช้งาน",
+    "ประเภทปัญหา: " + reportTypeEl.value,
+    "เล่าปัญหา: " + (reportDetailEl.value.trim() || "(ไม่ได้เล่าเพิ่มเติม)"),
+    "คำถามที่ถามแล้วมีปัญหา: " + (reportQuestionEl.value.trim() || "(ไม่ได้ระบุ)"),
+    "--- ข้อมูลช่วยตรวจ (โปรแกรมแนบให้อัตโนมัติ) ---",
+    "ชื่อ AI: " + DATA.name,
+    "โหมดที่กำลังใช้: " + (mode === "general" ? "ถามทั่วไปโดยตรง" : "ตอบจากเอกสาร"),
+    "เอกสารที่เปิดใช้อยู่: " + (enabled.length ? enabled.join(" / ") : "ไม่มีเอกสารที่เปิดใช้อยู่"),
+    "วันที่เวลา: " + when
+  ];
+  return lines.join("\n");
+}
+function refreshReportLinks(){
+  var text = reportPreviewEl.value;
+  var subject = "รายงานปัญหา: " + DATA.name + " (" + reportTypeEl.value + ")";
+  var emailBtn = document.getElementById("reportEmailBtn");
+  if (emailBtn) {
+    emailBtn.href = "mailto:" + REPORT.email
+      + "?subject=" + encodeURIComponent(subject)
+      + "&body=" + encodeURIComponent(text);
+  }
+  var lineBtn = document.getElementById("reportLineBtn");
+  if (lineBtn) lineBtn.href = "https://line.me/R/msg/text/?" + encodeURIComponent(text);
+}
+function refreshReportPreview(){
+  if (!reportEdited) reportPreviewEl.value = buildReportText();
+  refreshReportLinks();
+}
+function copyReportText(){
+  var text = reportPreviewEl.value;
+  var ok = false;
+  var ta = document.createElement("textarea");
+  ta.value = text;
+  ta.setAttribute("readonly", "");
+  ta.style.position = "fixed";
+  ta.style.top = "0";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  try { ta.setSelectionRange(0, text.length); } catch (e) { /* selection unavailable */ }
+  try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  if (!ok) {
+    try { reportPreviewEl.focus(); reportPreviewEl.select(); } catch (e) { /* keep as is */ }
+  }
+  return ok;
+}
+function renderReportButtons(){
+  reportSendBoxEl.textContent = "";
+  var hasAny = !!(REPORT.email || REPORT.messenger || REPORT.line);
+  if (!hasAny) {
+    var none = document.createElement("p");
+    none.className = "report-none";
+    none.textContent = "ผู้สร้างยังไม่ได้ตั้งค่าช่องทางรับรายงาน จึงส่งตรงจากโปรแกรมนี้ไม่ได้ กด “คัดลอกรายงาน” ด้านล่าง แล้วนำไปส่งให้ผู้สร้างทางช่องทางอื่นได้เลย";
+    reportSendBoxEl.appendChild(none);
+  }
+  if (REPORT.email) {
+    var emailBtn = document.createElement("a");
+    emailBtn.id = "reportEmailBtn";
+    emailBtn.className = "send-btn send-email";
+    emailBtn.textContent = "ส่งทางอีเมล์ (" + REPORT.email + ")";
+    emailBtn.addEventListener("click", function(){
+      reportStatusEl.textContent = "เปิดแอปอีเมล์ให้แล้ว หัวข้อและเนื้อหารายงานกรอกไว้ให้ ตรวจอีกครั้งแล้วกดส่งในแอปอีเมล์ได้เลย";
+    });
+    reportSendBoxEl.appendChild(emailBtn);
+  }
+  if (REPORT.line) {
+    var lineBtn = document.createElement("a");
+    lineBtn.id = "reportLineBtn";
+    lineBtn.className = "send-btn send-line";
+    lineBtn.target = "_blank";
+    lineBtn.rel = "noopener";
+    lineBtn.textContent = "ส่งทาง LINE";
+    lineBtn.addEventListener("click", function(){
+      reportStatusEl.textContent = "เปิด LINE พร้อมข้อความรายงานให้แล้ว เลือกแชทของผู้สร้าง"
+        + (REPORT.line.indexOf("http") === 0 ? "" : " (LINE ID: " + REPORT.line + ")")
+        + " แล้วกดส่งได้เลย";
+    });
+    reportSendBoxEl.appendChild(lineBtn);
+    var lineHint = document.createElement("p");
+    lineHint.className = "report-hint";
+    lineHint.textContent = REPORT.line.indexOf("http") === 0
+      ? "LINE ของผู้สร้าง: " + REPORT.line
+      : "LINE ID ของผู้สร้าง: " + REPORT.line;
+    reportSendBoxEl.appendChild(lineHint);
+  }
+  if (REPORT.messenger) {
+    var messengerBtn = document.createElement("button");
+    messengerBtn.type = "button";
+    messengerBtn.className = "send-btn send-messenger";
+    messengerBtn.textContent = "ส่งทาง Messenger (m.me/" + REPORT.messenger + ")";
+    messengerBtn.addEventListener("click", function(){
+      var copied = copyReportText();
+      window.open("https://m.me/" + REPORT.messenger, "_blank");
+      reportStatusEl.textContent = copied
+        ? "คัดลอกข้อความรายงานไว้ให้แล้ว และเปิดหน้าแชท Messenger ให้แล้ว แตะค้างในช่องพิมพ์แล้วเลือก “วาง” จากนั้นกดส่งได้เลย"
+        : "เปิดหน้าแชท Messenger ให้แล้ว แต่คัดลอกอัตโนมัติไม่ได้ กลับมาคัดลอกข้อความในกล่อง “ข้อความรายงานที่จะส่ง” ด้านบน แล้วนำไปวางในแชท";
+    });
+    reportSendBoxEl.appendChild(messengerBtn);
+  }
+  var copyBtn = document.createElement("button");
+  copyBtn.type = "button";
+  copyBtn.className = "send-btn send-copy";
+  copyBtn.textContent = "คัดลอกรายงาน";
+  copyBtn.addEventListener("click", function(){
+    var copied = copyReportText();
+    reportStatusEl.textContent = copied
+      ? "คัดลอกรายงานแล้ว นำไปวางส่งให้ผู้สร้างทางช่องทางอื่นได้เลย"
+      : "คัดลอกอัตโนมัติไม่ได้ เลือกข้อความในกล่อง “ข้อความรายงานที่จะส่ง” ไว้ให้แล้ว แตะค้างแล้วเลือก “คัดลอก” เองได้เลย";
+  });
+  reportSendBoxEl.appendChild(copyBtn);
+  refreshReportLinks();
+}
+function openReport(){
+  if (!reportQuestionEl.value.trim() && qEl.value.trim()) reportQuestionEl.value = qEl.value.trim();
+  reportEdited = false;
+  reportStatusEl.textContent = "";
+  renderReportButtons();
+  refreshReportPreview();
+  reportPopupEl.hidden = false;
+  reportTypeEl.focus();
+}
+function closeReport(){
+  reportPopupEl.hidden = true;
+  var settingsEl = document.getElementById("settingsPopup");
+  if (settingsEl && !settingsEl.hidden) document.getElementById("settingsReportBtn").focus();
+  else document.getElementById("reportBtn").focus();
+}
+document.getElementById("reportBtn").addEventListener("click", openReport);
+document.getElementById("reportCloseBtn").addEventListener("click", closeReport);
+document.getElementById("reportCancelBtn").addEventListener("click", closeReport);
+reportPopupEl.addEventListener("click", function(e){ if (e.target === reportPopupEl) closeReport(); });
+document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !reportPopupEl.hidden) closeReport(); });
+reportTypeEl.addEventListener("change", refreshReportPreview);
+reportDetailEl.addEventListener("input", refreshReportPreview);
+reportQuestionEl.addEventListener("input", refreshReportPreview);
+reportPreviewEl.addEventListener("input", function(){ reportEdited = true; refreshReportLinks(); });
+/* ---- settings: dark mode (remembered on this device), API key,
+   help, and report channels all live under the one Settings button ---- */
+var THEME_STORE = "ai-standalone-theme";
+var settingsPopupEl = document.getElementById("settingsPopup");
+function applyTheme(dark){
+  document.body.setAttribute("data-theme", dark ? "dark" : "light");
+  var btn = document.getElementById("themeToggleBtn");
+  btn.textContent = dark ? "☀ เปลี่ยนเป็นโหมดสว่าง" : "☾ เปลี่ยนเป็นโหมดมืด";
+  btn.setAttribute("aria-pressed", dark ? "true" : "false");
+  var heroBtn = document.getElementById("themeBtn");
+  if (heroBtn) {
+    heroBtn.textContent = dark ? "☀ โหมดสว่าง" : "☾ โหมดมืด";
+    heroBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+    heroBtn.setAttribute("aria-label", dark
+      ? "กำลังใช้โหมดมืด กดเพื่อเปลี่ยนเป็นโหมดสว่าง"
+      : "กำลังใช้โหมดสว่าง กดเพื่อเปลี่ยนเป็นโหมดมืด");
+  }
+  document.getElementById("themeNote").textContent = dark
+    ? "กำลังใช้โหมดมืดอยู่ อ่านสบายตาในที่แสงน้อย โปรแกรมจำค่าที่เลือกไว้ในเครื่องนี้ เปิดครั้งหน้าจะเป็นโหมดเดิม"
+    : "กำลังใช้โหมดสว่างอยู่ โปรแกรมจะจำค่าที่เลือกไว้ในเครื่องนี้ เปิดครั้งหน้าจะเป็นโหมดเดิม";
+}
+var darkModeOn = false;
+try { darkModeOn = storedValue(THEME_STORE) === "dark"; } catch (e) { darkModeOn = false; }
+applyTheme(darkModeOn);
+function toggleTheme(){
+  darkModeOn = !darkModeOn;
+  applyTheme(darkModeOn);
+  try { window.localStorage.setItem(THEME_STORE, darkModeOn ? "dark" : "light"); } catch (e) { /* remembered for this visit only */ }
+}
+document.getElementById("themeToggleBtn").addEventListener("click", toggleTheme);
+document.getElementById("themeBtn").addEventListener("click", toggleTheme);
+function refreshSettingsChannels(){
+  var names = [];
+  if (REPORT.email) names.push("อีเมล์ " + REPORT.email);
+  if (REPORT.line) names.push("LINE " + REPORT.line);
+  if (REPORT.messenger) names.push("Messenger m.me/" + REPORT.messenger);
+  document.getElementById("settingsReportChannels").textContent = names.length
+    ? "ผู้สร้างตั้งช่องทางรับรายงานไว้: " + names.join(" / ") + " กดปุ่มด้านล่างเพื่อเล่าปัญหา โปรแกรมจะแนบชื่อ AI โหมดที่กำลังใช้ เอกสารที่เปิดใช้อยู่ และวันที่เวลาให้อัตโนมัติ"
+    : "ผู้สร้างยังไม่ได้ตั้งค่าช่องทางรับรายงาน จึงส่งตรงจากโปรแกรมนี้ไม่ได้ แต่กดปุ่มด้านล่างเพื่อคัดลอกรายงานไปส่งช่องทางอื่นได้";
+}
+function openSettings(){
+  refreshSettingsChannels();
+  settingsPopupEl.hidden = false;
+  document.getElementById("settingsOkBtn").focus();
+}
+function closeSettings(){
+  settingsPopupEl.hidden = true;
+  document.getElementById("settingsBtn").focus();
+}
+document.getElementById("settingsBtn").addEventListener("click", openSettings);
+document.getElementById("settingsCloseBtn").addEventListener("click", closeSettings);
+document.getElementById("settingsOkBtn").addEventListener("click", closeSettings);
+settingsPopupEl.addEventListener("click", function(e){ if (e.target === settingsPopupEl) closeSettings(); });
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && !settingsPopupEl.hidden && helpPopupEl.hidden && reportPopupEl.hidden) closeSettings();
+});
+document.getElementById("settingsReportBtn").addEventListener("click", openReport);
+renderDocs();
+renderChips();
+showPlaceholder();
+refreshApiKeyStatus("");
+</script>
+</body>
+</html>
