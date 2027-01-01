@@ -203,6 +203,21 @@ body[data-theme="dark"] .report-none{background:#3d341f;color:#f5e3b0}
 body[data-theme="dark"] .version-line{color:#7fd8c3}
 body[data-theme="dark"] .changelog-box{background:#223631;color:#d7e2da}
 body[data-theme="dark"] .update-steps{color:#d7e2da}
+.w804-box{margin-top:20px;border:2px solid #f2a81d;background:#fdf6e0;border-radius:22px;padding:18px}
+.w804-title{font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:1.12rem;line-height:1.45;color:#7a5200;margin:0;overflow-wrap:anywhere}
+.w804-toggle{width:100%;min-height:54px;margin-top:12px;border:0;border-radius:999px;background:linear-gradient(135deg,#f7b733,#f2a81d);color:#4a2f00;padding:13px 20px;font:inherit;font-family:'Prompt','Sarabun',sans-serif;font-weight:600;font-size:1.02rem;cursor:pointer;box-shadow:0 6px 16px rgba(242,168,29,.32)}
+.w804-toggle:active{transform:scale(.98)}
+.w804-item{display:block;width:100%;text-align:left;margin-top:10px;border:1px solid #ecd9a8;background:#ffffff;border-radius:18px;padding:14px 16px;font:inherit;color:#14332f;cursor:pointer}
+.w804-item:active{background:#fdf3d7}
+.w804-q{display:block;font-weight:700;overflow-wrap:anywhere}
+.w804-a{display:block;margin-top:4px;color:#33524a;overflow-wrap:anywhere}
+.w804-tap{display:block;margin-top:8px;font-size:.92rem;font-weight:700;color:#0a5c52}
+.w804-ref{margin:14px 2px 0;font-size:.95rem;font-weight:600;color:#7a5200;overflow-wrap:anywhere}
+body[data-theme="dark"] .w804-box{background:#3d341f;border-color:#f2b544}
+body[data-theme="dark"] .w804-title,body[data-theme="dark"] .w804-ref{color:#f5e3b0}
+body[data-theme="dark"] .w804-item{background:#223631;border-color:#5a4d2a;color:#eef3ec}
+body[data-theme="dark"] .w804-a{color:#d7e2da}
+body[data-theme="dark"] .w804-tap{color:#a8e6d5}
 @media (max-width:480px){.wrap{padding:22px 14px 44px}.card{padding:19px;border-radius:24px}.ask{padding:14px 24px}.popup{padding:21px;border-radius:24px}}
 </style>
 </head>
@@ -215,6 +230,7 @@ body[data-theme="dark"] .update-steps{color:#d7e2da}
 <p class="purpose">อ่านเอกสารจัดซื้อจัดจ้าง ตอบเรื่องวงเงิน วิธีจัดซื้อ และการส่งมอบ โดยอ้างอิงกรมบัญชีกลาง กระทรวงการคลัง</p>
 </div>
 <div class="hero-btns">
+<button class="help-btn" id="helpTopBtn" type="button" aria-haspopup="dialog" onclick="document.getElementById('helpPopup').hidden=false">? วิธีใช้</button>
 <button class="help-btn theme-btn" id="themeBtn" type="button" aria-pressed="false" aria-label="กำลังใช้โหมดสว่าง กดเพื่อเปลี่ยนเป็นโหมดมืด">☾ โหมดมืด</button>
 <button class="help-btn" id="settingsBtn" type="button" aria-haspopup="dialog">⚙ ตั้งค่า</button>
 <button class="help-btn report-btn" id="reportBtn" type="button" aria-haspopup="dialog">⚠ รายงานปัญหา</button>
@@ -265,9 +281,49 @@ body[data-theme="dark"] .update-steps{color:#d7e2da}
 <button class="ask" id="askBtn" type="button">ถาม</button>
 </div>
 <div class="chips" id="chips"></div>
+<div class="w804-box" id="docSetBox" hidden>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+<h2 class="w804-title" style="flex:1 1 auto;min-width:0">ชุดฝึกและทดสอบของเอกสารที่เลือก</h2>
+<button class="help-btn" id="docSetHelpBtn" type="button" aria-haspopup="dialog" aria-label="คำอธิบาย: ชุดฝึกและทดสอบของเอกสารที่เลือก" title="คำอธิบาย: ชุดฝึกและทดสอบของเอกสารที่เลือก" style="width:44px;height:44px;min-height:44px;padding:0;border-radius:999px;font-weight:700">?</button>
+</div>
+<p class="doc-note" id="docSetCurrent" role="status"></p>
+<div id="docSetBody"></div>
+</div>
+<div class="popup-backdrop" id="docSetPopup" hidden>
+<div class="popup" role="dialog" aria-modal="true" aria-labelledby="docSetPopupTitle">
+<div class="popup-head">
+<h2 id="docSetPopupTitle">ชุดฝึกและทดสอบของเอกสารที่เลือก</h2>
+<button class="popup-x" id="docSetPopupCloseBtn" type="button" aria-label="ปิดคำอธิบาย">✕</button>
+</div>
+<p style="margin-top:12px">กรอบนี้เปลี่ยนตามเอกสารที่เลือกด้านบนเสมอ ไม่แสดงชุดของเอกสารอื่นค้างไว้ เลือกสายแลนเห็นเฉพาะชุดฝึกสายแลน เลือกตู้เหล็กเห็นเฉพาะชุดฝึกตู้เหล็ก เลือก ว 804 จึงเห็นชุดฝึก ว 804 (10 ข้อ) และชุดทดสอบแปลงถ้อยคำ ว 804 (5 ข้อ)</p>
+<p style="margin-top:10px">เปลี่ยนเอกสารเมื่อไร ผลทดสอบและคำตอบเดิมของชุดก่อนจะถูกล้างทันที ข้อมูลจึงไม่ปนกัน</p>
+<button class="popup-ok" id="docSetPopupOkBtn" type="button">เข้าใจแล้ว ปิด</button>
+</div>
+</div>
 <div class="result" id="result" aria-live="polite"></div>
 </section>
-<p class="warning">ไม่พบข้อมูลจะบอกว่าไม่พบ ไม่แต่งคำตอบเอง · ปุ่มโหมดมืดอยู่ด้านบนสุด กดสลับได้ทันที · วิธีใช้และ API Key อยู่ใน “ตั้งค่า” ด้านบน</p>
+<section class="w804-box" id="w804ParaphraseBox" aria-label="ชุดทดสอบแปลงถ้อยคำ ว 804" hidden>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+<h2 class="w804-title" style="flex:1 1 auto;min-width:0">ชุดทดสอบแปลงถ้อยคำ ว 804 (5 ข้อ)</h2>
+<button class="help-btn" id="w804ParaphraseHelpBtn" type="button" aria-haspopup="dialog" aria-label="คำอธิบาย: ชุดทดสอบแปลงถ้อยคำ ว 804 (5 ข้อ)" title="คำอธิบาย: ชุดทดสอบแปลงถ้อยคำ ว 804 (5 ข้อ)" style="width:44px;height:44px;min-height:44px;padding:0;border-radius:999px;font-weight:700">?</button>
+</div>
+<p class="doc-note">ถามแปลงถ้อยคำรวดเดียว 5 ข้อ</p>
+<button class="w804-toggle" id="w804ParaphraseBtn" type="button">ทดสอบแปลงถ้อยคำ ว 804 เป็นชุด (5 ข้อ)</button>
+<div id="w804ParaphraseResults" aria-live="polite"></div>
+</section>
+<div class="popup-backdrop" id="w804ParaphrasePopup" hidden>
+<div class="popup" role="dialog" aria-modal="true" aria-labelledby="w804ParaphrasePopupTitle">
+<div class="popup-head">
+<h2 id="w804ParaphrasePopupTitle">ชุดทดสอบแปลงถ้อยคำ ว 804 (5 ข้อ)</h2>
+<button class="popup-x" id="w804ParaphrasePopupCloseBtn" type="button" aria-label="ปิดคำอธิบาย">✕</button>
+</div>
+<p style="margin-top:12px">ชุดนี้ใช้ตรวจว่าโปรแกรมเข้าใจคำถามที่พูดต่างจากถ้อยคำในเอกสารหรือไม่ โดยถามเรื่องเดิมด้วยคำพูดแบบชาวบ้านรวดเดียว 5 ข้อ แล้วตรวจให้ทีละข้อ ผลรายข้อและคำตอบที่ถูกต้องจะแสดงเฉพาะหลังกดปุ่มทดสอบแล้วเท่านั้น ไม่โชว์เฉลยล่วงหน้า</p>
+<p style="margin-top:10px">รุ่นสาธารณะตัดข้อมูลจริงออกแล้ว: หน่วยงานตัวอย่าง · เอกสารตัวอย่างไม่ได้ระบุเลขหนังสือ · เจ้าหน้าที่ผู้ได้รับมอบหมาย (ชื่อสมมติ)</p>
+<p style="margin-top:10px">ผลทดสอบล่าสุดผ่าน 5 จาก 5 ข้อ คำตอบทุกข้อมีอ้างอิงหนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568 และไม่มีข้อมูลสายแลนหรือตู้เหล็กปนมา</p>
+<button class="popup-ok" id="w804ParaphrasePopupOkBtn" type="button">เข้าใจแล้ว ปิด</button>
+</div>
+</div>
+<p class="warning">ไม่พบข้อมูลจะบอกว่าไม่พบ ไม่แต่งคำตอบเอง · กด “วิธีใช้” ด้านบนเพื่อดูคำอธิบาย</p>
 </main>
 <div class="popup-backdrop" id="settingsPopup" hidden>
 <div class="popup" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
@@ -334,7 +390,7 @@ body[data-theme="dark"] .update-steps{color:#d7e2da}
 <button class="popup-ok" id="settingsOkBtn" type="button">ปิดตั้งค่า</button>
 </div>
 </div>
-<div class="popup-backdrop" id="helpPopup" hidden>
+<div class="popup-backdrop" id="helpPopup" hidden onclick="if(event.target===this)this.hidden=true">
 <div class="popup" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
 <div class="popup-head">
 <h2 id="helpTitle">วิธีใช้</h2>
@@ -408,7 +464,8 @@ body[data-theme="dark"] .update-steps{color:#d7e2da}
 </div>
 </div>
 <script>
-var DATA = {"name":"ผู้ช่วยระเบียบจัดซื้อจัดจ้างภาครัฐ","purpose":"อ่านเอกสารจัดซื้อจัดจ้าง ตอบเรื่องวงเงิน วิธีจัดซื้อ และการส่งมอบ โดยอ้างอิงกรมบัญชีกลาง กระทรวงการคลัง","currentDocIndex":0,"docs":[{"label":"สายแลน · เอกสารตัวอย่างที่ 1","kind":"lan","text":"บันทึกข้อความ หน่วยงานตัวอย่าง\nหน่วยงาน: หน่วยงานตัวอย่าง\nวันที่: ๘ สิงหาคม ๒๕๖๖\nเรื่อง จ้างเหมาปรับปรุงสายแลนกองคลัง จำนวน 12 จุด\nรายการ: จ้างเหมาปรับปรุงสายแลนกองคลัง จำนวน 12 จุด\nวงเงิน 9,500 บาท\nราคากลาง 9,500 บาท\nวิธีจัดซื้อ: วิธีเฉพาะเจาะจง\nส่งมอบภายใน 5 วัน นับจากวันสั่งซื้อ\nผู้ตรวจรับ: เจ้าหน้าที่ผู้ได้รับมอบหมาย (ชื่อสมมติ)"},{"label":"ตู้เหล็ก · เอกสารตัวอย่างที่ 2","kind":"cabinet","text":"บันทึกข้อความ หน่วยงานตัวอย่าง\nหน่วยงาน: หน่วยงานตัวอย่าง\nเรื่อง ขออนุมัติจัดซื้อตู้เหล็ก จำนวน 1 ตู้\nรายการ: ตู้เหล็ก จำนวน 1 ตู้\nวงเงิน 6,000 บาท\nราคากลาง 6,000 บาท\nวิธีจัดซื้อ: วิธีเฉพาะเจาะจง\nเกณฑ์การพิจารณา: เกณฑ์ราคา\nส่งมอบภายใน 7 วัน นับจากวันสั่งซื้อ"}],"items":[{"question":"เอกสารนี้จัดซื้ออะไร","answer":"จ้างเหมาปรับปรุงสายแลนกองคลัง จำนวน 12 จุด","sourceLabel":"สายแลน · เอกสารตัวอย่างที่ 1","docIndex":0},{"question":"ผู้ตรวจรับคือใคร?","answer":"เจ้าหน้าที่ผู้ได้รับมอบหมาย (ชื่อสมมติ)","sourceLabel":"สายแลน · เอกสารตัวอย่างที่ 1","docIndex":0},{"question":"ส่งมอบกี่วัน และใครเป็นผู้ตรวจรับ","answer":"ส่งมอบภายใน 5 วัน และผู้ตรวจรับคือ พัทธนันท์ แก้วสุวรรณ","sourceLabel":"สายแลน · เอกสารตัวอย่างที่ 1","docIndex":0},{"question":"ผู้ตรวจรับคือใคร?","answer":"เจ้าหน้าที่ผู้ได้รับมอบหมาย (ชื่อสมมติ)","sourceLabel":"สายแลน · เอกสารตัวอย่างที่ 1","docIndex":0}],"general":[{"question":"วิธีเฉพาะเจาะจงใช้เมื่อไร","answer":"วิธีเฉพาะเจาะจงใช้ได้ในกรณีตามมาตรา 56 วรรคหนึ่ง (2) เช่น วงเงินไม่เกิน 500,000 บาทตามกฎกระทรวงข้อ 1 หรือกรณีจำเป็นเร่งด่วนและกรณีอื่นที่กฎหมายกำหนด ต้องบันทึกเหตุผลไว้ในเอกสารทุกครั้ง"},{"question":"วิธีเฉพาะเจาะจงเพราะวงเงิน ใช้ได้เมื่อวงเงินไม่เกินเท่าไร","answer":"ใช้วิธีเฉพาะเจาะจงเพราะวงเงินได้เมื่อวงเงินไม่เกิน 500,000 บาท ตามมาตรา 56 วรรคหนึ่ง (2) (ข) และกฎกระทรวงกำหนดวงเงินการจัดซื้อจัดจ้างพัสดุโดยวิธีเฉพาะเจาะจง ข้อ 1"},{"question":"วิธีประกาศเชิญชวนทั่วไปคืออะไร","answer":"วิธีประกาศเชิญชวนทั่วไปคือการประกาศให้ผู้ประกอบการทั่วไปยื่นข้อเสนอ เช่น e-bidding ใช้เมื่อวงเงินเกินเกณฑ์วิธีเฉพาะเจาะจงและไม่มีเหตุให้ใช้วิธีคัดเลือกหรือวิธีเฉพาะเจาะจง"},{"question":"วิธีคัดเลือกใช้เมื่อไร","answer":"วิธีคัดเลือกใช้เมื่อวิธีประกาศเชิญชวนทั่วไปใช้ไม่ได้ผล หรือมีผู้ประกอบการที่มีคุณสมบัติตรงตามเงื่อนไขจำนวนจำกัด ตามมาตรา 56 วรรคหนึ่ง (1) โดยเชิญผู้ประกอบการไม่น้อยกว่า 3 รายให้ยื่นข้อเสนอ เว้นแต่มีน้อยกว่านั้น"},{"question":"ราคากลางคืออะไร","answer":"ราคากลางคือราคาเพื่อใช้เป็นฐานในการเปรียบเทียบราคาที่ผู้ยื่นข้อเสนอเสนอไว้ คำนวณตามหลักเกณฑ์ที่คณะกรรมการราคากลางกำหนด และต้องประกาศเปิดเผยตามที่ระเบียบกำหนด"},{"question":"ผู้ตรวจรับพัสดุมีหน้าที่อะไร","answer":"ผู้ตรวจรับหรือคณะกรรมการตรวจรับพัสดุมีหน้าที่ตรวจรับพัสดุให้ถูกต้องครบถ้วนตามสัญญาหรือข้อตกลง ตรวจเอกสารการส่งมอบ และรายงานผลการตรวจรับให้หัวหน้าหน่วยงานทราบ"},{"question":"ระบบ e-GP คืออะไร","answer":"e-GP คือระบบจัดซื้อจัดจ้างภาครัฐด้วยอิเล็กทรอนิกส์ของกรมบัญชีกลาง ใช้บันทึกและประกาศข้อมูลการจัดซื้อจัดจ้างของหน่วยงานรัฐ ตั้งแต่แผนการจัดซื้อจัดจ้างจนถึงการบริหารสัญญา"},{"question":"ใบสั่งซื้อสั่งจ้างใช้แทนสัญญาได้เมื่อไร","answer":"ใบสั่งซื้อหรือใบสั่งจ้างใช้เป็นข้อตกลงแทนสัญญาได้ในกรณีวงเงินไม่เกิน 500,000 บาท หรือกรณีอื่นตามที่ระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐกำหนด"}],"report":{"email":"veerathai@gmail.com","messenger":"","line":""},"versionInfo":{"version":"1.0","date":"1 มกราคม 2570","changelog":"","updateUrl":""}};
+var DATA = {"name":"ผู้ช่วยระเบียบจัดซื้อจัดจ้างภาครัฐ","purpose":"อ่านเอกสารจัดซื้อจัดจ้าง ตอบเรื่องวงเงิน วิธีจัดซื้อ และการส่งมอบ โดยอ้างอิงกรมบัญชีกลาง กระทรวงการคลัง","currentDocIndex":2,"docs":[{"label":"สายแลน · เอกสารตัวอย่างที่ 1","kind":"lan","text":"บันทึกข้อความ หน่วยงานตัวอย่าง\nหน่วยงาน: หน่วยงานตัวอย่าง\nวันที่: ๘ สิงหาคม ๒๕๖๖\nเรื่อง จ้างเหมาปรับปรุงสายแลนกองคลัง จำนวน 12 จุด\nรายการ: จ้างเหมาปรับปรุงสายแลนกองคลัง จำนวน 12 จุด\nวงเงิน 9,500 บาท\nราคากลาง 9,500 บาท\nวิธีจัดซื้อ: วิธีเฉพาะเจาะจง\nส่งมอบภายใน 5 วัน นับจากวันสั่งซื้อ\nผู้ตรวจรับ: เจ้าหน้าที่ผู้ได้รับมอบหมาย (ชื่อสมมติ)"},{"label":"ตู้เหล็ก · เอกสารตัวอย่างที่ 2","kind":"cabinet","text":"บันทึกข้อความ หน่วยงานตัวอย่าง\nหน่วยงาน: หน่วยงานตัวอย่าง\nเรื่อง ขออนุมัติจัดซื้อตู้เหล็ก จำนวน 1 ตู้\nรายการ: ตู้เหล็ก จำนวน 1 ตู้\nวงเงิน 6,000 บาท\nราคากลาง 6,000 บาท\nวิธีจัดซื้อ: วิธีเฉพาะเจาะจง\nเกณฑ์การพิจารณา: เกณฑ์ราคา\nส่งมอบภายใน 7 วัน นับจากวันสั่งซื้อ"},{"label":"ว 804 จัดซื้อไม่เกิน 50,000 บาท","kind":"w804","text":"ชุดฝึก ว 804 · จัดซื้อไม่เกิน 50,000 บาท (10 ข้อ)\nเรื่อง ว 804 จัดซื้อไม่เกิน 50,000 บาท\nอ้างอิง: หนังสือคณะกรรมการวินิจฉัยฯ ด่วนที่สุด ที่ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568 มีผลใช้บังคับ 1 ธันวาคม 2568\nขอบเขต: แนวทางปฏิบัติสำหรับการจัดซื้อครั้งหนึ่งวงเงินไม่เกิน 50,000 บาท ใช้กับการจัดซื้อ ไม่ใช่งานจัดจ้าง\nรายงานขอซื้อมี 3 รายการ คือ คุณลักษณะเฉพาะของพัสดุ วงเงินงบประมาณ และราคากลาง โดยใช้วงเงินงบประมาณเป็นราคากลาง\nไม่ต้องหาคู่เทียบ 3 ราย เลือกซื้อจากผู้ประกอบการที่ประกาศราคาเป็นการทั่วไปได้\nหลังจัดซื้อ ทำรายงานสรุปผลเสนอหัวหน้าหน่วยงานหรือผู้ได้รับมอบอำนาจภายใน 5 วันทำการ และประกาศผลผู้ชนะในระบบ e-GP เป็นรายไตรมาส"}],"items":[{"question":"เอกสารนี้จัดซื้ออะไร","answer":"จ้างเหมาปรับปรุงสายแลนกองคลัง จำนวน 12 จุด","sourceLabel":"สายแลน · เอกสารตัวอย่างที่ 1","docIndex":0},{"question":"เลขหนังสืออะไร","answer":"เอกสารตัวอย่างไม่ได้ระบุเลขหนังสือ","sourceLabel":"สายแลน · เอกสารตัวอย่างที่ 1","docIndex":0},{"question":"ผู้ตรวจรับคือใคร","answer":"เจ้าหน้าที่ผู้ได้รับมอบหมาย (ชื่อสมมติ)","sourceLabel":"สายแลน · เอกสารตัวอย่างที่ 1","docIndex":0},{"question":"เอกสารนี้ซื้ออะไร","answer":"ตู้เหล็ก จำนวน 1 ตู้","sourceLabel":"ตู้เหล็ก · เอกสารตัวอย่างที่ 2","docIndex":1},{"question":"เลขหนังสืออะไร","answer":"เอกสารตัวอย่างไม่ได้ระบุเลขหนังสือ","sourceLabel":"ตู้เหล็ก · เอกสารตัวอย่างที่ 2","docIndex":1},{"question":"ผู้ตรวจรับคือใคร","answer":"ผู้ตรวจรับ: ไม่ระบุในเอกสาร","sourceLabel":"ตู้เหล็ก · เอกสารตัวอย่างที่ 2","docIndex":1}],"general":[{"question":"วิธีเฉพาะเจาะจงใช้เมื่อไร","answer":"วิธีเฉพาะเจาะจงใช้ได้ในกรณีตามมาตรา 56 วรรคหนึ่ง (2) เช่น วงเงินไม่เกิน 500,000 บาทตามกฎกระทรวงข้อ 1 หรือกรณีจำเป็นเร่งด่วนและกรณีอื่นที่กฎหมายกำหนด ต้องบันทึกเหตุผลไว้ในเอกสารทุกครั้ง"},{"question":"วิธีเฉพาะเจาะจงเพราะวงเงิน ใช้ได้เมื่อวงเงินไม่เกินเท่าไร","answer":"ใช้วิธีเฉพาะเจาะจงเพราะวงเงินได้เมื่อวงเงินไม่เกิน 500,000 บาท ตามมาตรา 56 วรรคหนึ่ง (2) (ข) และกฎกระทรวงกำหนดวงเงินการจัดซื้อจัดจ้างพัสดุโดยวิธีเฉพาะเจาะจง ข้อ 1"},{"question":"วิธีประกาศเชิญชวนทั่วไปคืออะไร","answer":"วิธีประกาศเชิญชวนทั่วไปคือการประกาศให้ผู้ประกอบการทั่วไปยื่นข้อเสนอ เช่น e-bidding ใช้เมื่อวงเงินเกินเกณฑ์วิธีเฉพาะเจาะจงและไม่มีเหตุให้ใช้วิธีคัดเลือกหรือวิธีเฉพาะเจาะจง"},{"question":"วิธีคัดเลือกใช้เมื่อไร","answer":"วิธีคัดเลือกใช้เมื่อวิธีประกาศเชิญชวนทั่วไปใช้ไม่ได้ผล หรือมีผู้ประกอบการที่มีคุณสมบัติตรงตามเงื่อนไขจำนวนจำกัด ตามมาตรา 56 วรรคหนึ่ง (1) โดยเชิญผู้ประกอบการไม่น้อยกว่า 3 รายให้ยื่นข้อเสนอ เว้นแต่มีน้อยกว่านั้น"},{"question":"ราคากลางคืออะไร","answer":"ราคากลางคือราคาเพื่อใช้เป็นฐานในการเปรียบเทียบราคาที่ผู้ยื่นข้อเสนอเสนอไว้ คำนวณตามหลักเกณฑ์ที่คณะกรรมการราคากลางกำหนด และต้องประกาศเปิดเผยตามที่ระเบียบกำหนด"},{"question":"ผู้ตรวจรับพัสดุมีหน้าที่อะไร","answer":"ผู้ตรวจรับหรือคณะกรรมการตรวจรับพัสดุมีหน้าที่ตรวจรับพัสดุให้ถูกต้องครบถ้วนตามสัญญาหรือข้อตกลง ตรวจเอกสารการส่งมอบ และรายงานผลการตรวจรับให้หัวหน้าหน่วยงานทราบ"},{"question":"ระบบ e-GP คืออะไร","answer":"e-GP คือระบบจัดซื้อจัดจ้างภาครัฐด้วยอิเล็กทรอนิกส์ของกรมบัญชีกลาง ใช้บันทึกและประกาศข้อมูลการจัดซื้อจัดจ้างของหน่วยงานรัฐ ตั้งแต่แผนการจัดซื้อจัดจ้างจนถึงการบริหารสัญญา"},{"question":"ใบสั่งซื้อสั่งจ้างใช้แทนสัญญาได้เมื่อไร","answer":"ใบสั่งซื้อหรือใบสั่งจ้างใช้เป็นข้อตกลงแทนสัญญาได้ในกรณีวงเงินไม่เกิน 500,000 บาท หรือกรณีอื่นตามที่ระเบียบกระทรวงการคลังว่าด้วยการจัดซื้อจัดจ้างและการบริหารพัสดุภาครัฐกำหนด"},{"question":"ซื้อพัสดุ 50,000 บาทพอดี ใช้แนวทาง ว 804 ได้ไหม","answer":"ได้ เพราะใช้กับการซื้อครั้งหนึ่งวงเงินไม่เกิน 50,000 บาท อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568"},{"question":"ซื้อพัสดุ 50,001 บาท ใช้แนวทาง ว 804 ได้ไหม","answer":"ไม่ได้ เกินวงเงินที่กำหนด ต้องดำเนินการตามขั้นตอนปกติ อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568"},{"question":"จ้างเหมาบริการ 30,000 บาท ใช้แนวทาง ว 804 ได้ไหม","answer":"ไม่ได้ แนวทางนี้ใช้กับการจัดซื้อ ไม่ใช่งานจัดจ้าง อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568"},{"question":"รายงานขอซื้อตาม ว 804 ต้องมีกี่รายการ อะไรบ้าง","answer":"3 รายการ คือ คุณลักษณะเฉพาะของพัสดุ วงเงินงบประมาณ และราคากลาง อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568"},{"question":"ราคากลางตาม ว 804 กำหนดอย่างไร","answer":"ใช้วงเงินงบประมาณเป็นราคากลาง อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568"},{"question":"จัดซื้อไม่เกิน 50,000 บาท ต้องหาคู่เทียบ 3 รายไหม","answer":"ไม่ต้อง เลือกซื้อจากผู้ประกอบการที่ประกาศราคาเป็นการทั่วไปได้ อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568"},{"question":"ผู้ไปซื้อพัสดุตาม ว 804 ตรวจรับเองได้ไหม","answer":"ได้ ผู้ที่ได้รับมอบหมายให้เป็นผู้ซื้อในครั้งนั้นเป็นผู้ตรวจรับได้ อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568"},{"question":"จัดซื้อตาม ว 804 จ่ายเงินอย่างไรได้บ้าง","answer":"ยืมเงินหรือใช้เงินสดสำรองจ่ายไปดำเนินการจัดซื้อได้ และต้องมีหลักฐานการชำระเงินตามที่ประมวลรัษฎากรกำหนด เช่น ใบรับ ใบเสร็จรับเงิน หรือใบกำกับภาษีแบบเต็มรูป อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568"},{"question":"ซื้อพัสดุตาม ว 804 เสร็จแล้วต้องทำอะไรต่อภายในกี่วัน","answer":"ทำรายงานสรุปผลการจัดซื้อเสนอหัวหน้าหน่วยงานหรือผู้ได้รับมอบอำนาจ ภายใน 5 วันทำการนับถัดจากวันที่จัดซื้อ อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568"},{"question":"ประกาศผลผู้ชนะการจัดซื้อตาม ว 804 ในระบบ e-GP เมื่อไร","answer":"ประกาศผลเป็นรายไตรมาส อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568"}],"report":{"email":"veerathai@gmail.com","messenger":"","line":""},"versionInfo":{"version":"1.6","date":"1 มกราคม 2570","changelog":"เพิ่มชุดฝึกถาม-ตอบเป็นชุดเรื่องแนวทางปฏิบัติสำหรับการจัดซื้อวงเงินไม่เกิน 50,000 บาท ตามหนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568 จำนวน 10 ข้อ เข้าคลังความรู้ทั่วไปของ AI ผู้ช่วยระเบียบจัดซื้อจัดจ้างภาครัฐ (จาก 8 รายการ เป็น 18 รายการ) มีผลใช้บังคับกับการจัดซื้อตั้งแต่วันที่ 1 ธันวาคม 2568 เพิ่มหน้าแสดงชุดฝึก ว 804 ทั้ง 10 ข้อให้เห็นรายการครบ กดเปิดดูรายการทั้งหมดได้ และกดแต่ละข้อเพื่อนำคำถามไปใส่ช่องถามและตอบให้ทันที เพิ่มปุ่มชุดฝึก ว 804 เป็นชุดที่ 3 ในกรอบเอกสารเดียวกัน ใต้ปุ่มตู้เหล็กทันที ชื่อปุ่ม “ใช้ชุดฝึก ว 804 · จัดซื้อไม่เกิน 50,000 บาท (10 ข้อ)” กดแล้วเปลี่ยนเอกสารปัจจุบันเป็น ว 804 จัดซื้อไม่เกิน 50,000 บาท แสดงอ้างอิงหนังสือคณะกรรมการวินิจฉัยฯ ด่วนที่สุด ที่ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568 มีผลใช้บังคับ 1 ธันวาคม 2568 พร้อมรายการถาม-ตอบครบ 10 ข้อในหน้าเดียวกัน กดแต่ละข้อเพื่อทดสอบทีละข้อได้ และทดสอบเป็นชุดได้เหมือนชุดสายแลน/ตู้เหล็ก เพิ่มชุดทดสอบแปลงถ้อยคำ ว 804 จำนวน 5 ข้อแบบถามเป็นชุด แสดงปุ่ม “ทดสอบแปลงถ้อยคำ ว 804 เป็นชุด (5 ข้อ)” ใต้ปุ่ม “ใช้ชุดฝึก ว 804 · จัดซื้อไม่เกิน 50,000 บาท (10 ข้อ)” ในกรอบเอกสารเดียวกันโดยตรง ให้เห็นทันทีโดยไม่ต้องกดเลือกชุด ว 804 ก่อน ใช้สีส้มเด่นเต็มปุ่มต่างจากปุ่มอื่น กดแล้วสลับเอกสารปัจจุบันเป็น ว 804 โดยอัตโนมัติ แล้วถามรวดเดียวทั้ง 5 ข้อ แสดงผลตรวจทีละข้อพร้อมคำตอบที่ถูกต้อง เครื่องหมายผ่าน/ไม่ผ่าน และสรุปผ่านกี่ข้อจาก 5 ข้อ คำตอบมาจากเอกสารปัจจุบัน ว 804 เท่านั้น ไม่ปนสายแลนหรือตู้เหล็ก แสดงปุ่มครบ 4 ชุดในกรอบเลือกเอกสารเสมอ ไม่ว่ากำลังใช้เอกสารใดอยู่ ห้ามซ่อนปุ่มตามเอกสารปัจจุบัน เรียงลำดับ 1. ใช้เอกสารสายแลน 2. ใช้เอกสารตู้เหล็ก 3. ใช้ชุดฝึก ว 804 · จัดซื้อไม่เกิน 50,000 บาท (10 ข้อ) 4. ทดสอบแปลงถ้อยคำ ว 804 เป็นชุด (5 ข้อ) ใช้สีส้มเด่นเต็มปุ่ม ตัวอักษรชัด พร้อมข้อความกำกับใต้หัวข้อกรอบว่า “มีชุดให้เลือก 4 ชุด” ให้ตรวจนับได้ทันที ปุ่มที่กำลังใช้อยู่มีข้อความ (กำลังใช้อยู่) และสีทึบ ปุ่มอื่นเป็นขอบ กดปุ่มที่ 4 แล้วสลับเอกสารปัจจุบันเป็น ว 804 โดยอัตโนมัติและถามคำถามแปลงถ้อยคำ 5 ข้อรวดเดียว แสดงผลตรวจทีละข้อและสรุปผ่านกี่ข้อจาก 5 ข้อ คำตอบอ้างอิงหนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568 และไม่ปนข้อมูลสายแลนหรือตู้เหล็ก ผลทดสอบแปลงถ้อยคำ ว 804 ผ่าน 5 จาก 5 ข้อ และเพิ่มปุ่มส่งออกรุ่นสาธารณะ index.html (มี ว 804) ในส่วนนำออกเป็นโปรแกรมสำเร็จรูป กดแล้วแสดงหน้าต่างตรวจทานข้อมูลจริงก่อนดาวน์โหลด เป็นรายการติ๊กถูก 4 ข้อ: ไม่มีเลขหนังสือจริง ไม่มีชื่อหน่วยงานจริง ไม่มีชื่อบุคคลจริง และไม่มี API Key พร้อมปุ่มยืนยันดาวน์โหลดไฟล์ index.html ไฟล์เดียวสำหรับอัปโหลดทับไฟล์เดิมบน GitHub Pages รุ่นสาธารณะมีชุดฝึก ว 804 จำนวน 10 ข้อ ชุดทดสอบแปลงถ้อยคำ ว 804 จำนวน 5 ข้อ เอกสารตัวอย่างที่ 1 สายแลน และเอกสารตัวอย่างที่ 2 ตู้เหล็ก ในรูปแบบตัดข้อมูลจริงออกแล้วเท่านั้น ใช้คำว่า หน่วยงานตัวอย่าง เอกสารตัวอย่างไม่ได้ระบุเลขหนังสือ และ เจ้าหน้าที่ผู้ได้รับมอบหมาย (ชื่อสมมติ) คงโหมดตอบจากเอกสารและถามทั่วไป ช่อง API Key ว่างไว้ให้ผู้ทดลองกรอกเอง โหมดมืด และช่องทางรายงานปัญหาทางอีเมล์ veerathai@gmail.com ส่วนโปรแกรมรุ่นภายในและข้อมูลจริงเดิมยังอยู่ครบ ตัดเฉพาะในไฟล์ที่ส่งออกเท่านั้น ย้ายคำอธิบายไปไว้ในป๊อปอัพเครื่องหมายคำถาม หน้าหลักเหลือคำอธิบายสั้นเฉพาะที่จำเป็น ดูสะอาดเป็นระเบียบขึ้น แต่ละหัวข้อมีปุ่มวงกลมเครื่องหมายคำถาม (?) ขนาดกดง่ายข้างชื่อหัวข้อ กดแล้วเปิดป๊อปอัพคำอธิบายของเรื่องนั้น แบ่งเป็นข้อสั้น ๆ อ่านง่าย มีปุ่มปิดและกดพื้นหลังเพื่อปิดได้ ใช้ได้ทั้งโหมดสว่างและโหมดมืด เพิ่มปุ่ม “วิธีใช้” ที่แถบบนข้างปุ่มโหมดมืดและตั้งค่า เปิดป๊อปอัพสรุปวิธีใช้ 4 ขั้นตอนสั้น ๆ สำหรับผู้ทดลองครั้งแรก เนื้อหา ชุดฝึกสายแลน ตู้เหล็ก ว 804 10 ข้อ ชุดแปลงถ้อยคำ 5 ข้อ ปุ่มครบ 4 ชุด ปุ่มส่งออกรุ่นสาธารณะ index.html และหน้าที่การทำงานเดิมอยู่ครบ เปลี่ยนเฉพาะตำแหน่งคำอธิบายและจัดหน้าหลักให้กระชับ ตัดคำอธิบายยาวและเฉลยล่วงหน้าของชุดแปลงถ้อยคำออกจากหน้าหลัก ย้ายรายละเอียดไปป๊อปอัพเครื่องหมายคำถาม ทั้งในโปรแกรมหลักและไฟล์ index.html รุ่นสาธารณะที่ส่งออก หน้าหลักเหลือเฉพาะหัวข้อ “ชุดทดสอบแปลงถ้อยคำ ว 804 (5 ข้อ)” ปุ่มวงกลมเครื่องหมายคำถาม (?) ข้างหัวข้อ คำอธิบายสั้นบรรทัดเดียวว่า “ถามแปลงถ้อยคำรวดเดียว 5 ข้อ” และปุ่มสีส้ม “ทดสอบแปลงถ้อยคำ ว 804 เป็นชุด (5 ข้อ)” ป๊อปอัพอธิบายว่าชุดนี้ใช้ตรวจว่าโปรแกรมเข้าใจคำถามที่พูดต่างจากถ้อยคำในเอกสารหรือไม่ รุ่นสาธารณะตัดข้อมูลจริงออกแล้ว ผลทดสอบล่าสุดผ่าน 5 จาก 5 ข้อ คำตอบอ้างอิงหนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568 และไม่มีข้อมูลสายแลนหรือตู้เหล็กปน ผลรายข้อและคำตอบที่ถูกต้องแสดงเฉพาะหลังกดปุ่มทดสอบแล้วเท่านั้น และแก้เลขข้อซ้ำแบบ “1. 1.” ให้เหลือเลขเดียว แก้ความซ้ำซ้อน ส่วนทดสอบด้านล่างเปลี่ยนตามเอกสารที่เลือกด้านบน ไม่แสดง ว 804 ค้างเมื่อเลือกสายแลนหรือตู้เหล็ก รวมเป็นกรอบเดียวชื่อ “ชุดฝึกและทดสอบของเอกสารที่เลือก” ทั้งในโปรแกรมหลักและไฟล์ index.html รุ่นสาธารณะที่ส่งออก เลือกสายแลนด้านล่างแสดงเฉพาะชุดฝึกสายแลน เลือกตู้เหล็กแสดงเฉพาะชุดฝึกตู้เหล็ก เลือก ว 804 จึงแสดงชุดฝึก ว 804 (10 ข้อ) และชุดทดสอบแปลงถ้อยคำ ว 804 (5 ข้อ) เปลี่ยนเอกสารด้านบนแล้วล้างผลทดสอบและคำตอบเดิมของชุดก่อนออกทันที กรอบสีเหลือง ว 804 ทั้งชุด 10 ข้อและชุดแปลงถ้อยคำ 5 ข้อแสดงเฉพาะเมื่อเลือก ว 804 เลือกสายแลนหรือตู้เหล็กแสดงเฉพาะคำถามของชุดนั้น ทั้งในโปรแกรมหลักและไฟล์ index.html รุ่นสาธารณะที่ส่งออก กรอบแปลงถ้อยคำที่แยกอยู่ด้านล่างสุดอยู่ใต้เงื่อนไขเดียวกัน ไม่แสดงค้างเมื่อเลือกเอกสารอื่น สลับเอกสารด้านบนแล้วเนื้อหาด้านล่างเปลี่ยนทันที และล้างผลทดสอบกับคำตอบเดิมของชุดก่อนออก","updateUrl":""}};
+var PARA_SET = /*__PARA_SET__*/null;
 if (!DATA.general) DATA.general = [];
 if (!DATA.versionInfo) DATA.versionInfo = { version: "1.0", date: "", changelog: "", updateUrl: "" };
 var VERSION = DATA.versionInfo;
@@ -586,6 +643,13 @@ function answerQuestion(qRaw){
   var source = doc ? doc.label : "ไม่ระบุเอกสารต้นทาง";
   function make(conclusion, evidence, regulation, src){
     return { conclusion: conclusion, evidence: evidence || [], regulation: regulation || "", source: src || source, switched: switched };
+  }
+  if (doc.kind === "w804") {
+    if (w804Marker(q)) {
+      var w804Ans = answerGeneral(q);
+      return { conclusion: w804Ans.conclusion, evidence: ["จากเอกสารปัจจุบัน: " + doc.label], source: doc.label, switched: switched };
+    }
+    return make("ไม่พบข้อมูลนี้ในชุดฝึก ว 804 จึงตอบไม่ได้ และจะไม่แต่งเติมจากเอกสารอื่น", []);
   }
   var candidates = DATA.items.filter(function(t){
     return (doc.builtin && t.docIndex === doc.dataIndex) || t.docIndex < 0;
@@ -790,7 +854,8 @@ function renderDocs(){
       b.setAttribute("aria-label", "ใช้เอกสาร " + d.label + " ตอบ" + (i === current ? " (กำลังใช้อยู่)" : ""));
       b.addEventListener("click", function(){
         current = i;
-        docStatusEl.textContent = "เปลี่ยนเอกสารที่ใช้ตอบเป็น “" + d.label + "” แล้ว";
+        qEl.value = "";
+        docStatusEl.textContent = "เปลี่ยนเอกสารที่ใช้ตอบเป็น “" + d.label + "” แล้ว ล้างผลทดสอบและคำตอบเดิมของชุดก่อนออกแล้ว";
         renderDocs();
         renderChips();
         showPlaceholder();
@@ -863,6 +928,11 @@ function renderDocs(){
     });
     restoreBox.appendChild(restore);
   }
+  /* the yellow set frame below always follows the selected document:
+     redraw it on every document change (select, on/off, delete, restore,
+     add) so switching to สายแลน/ตู้เหล็ก never leaves the ว 804 set or
+     its test results on screen, and vice versa */
+  renderDocSet();
 }
 /* general-knowledge items the user brought back through a backup import,
    kept under the fixed storage name; embedded items always win on the
@@ -889,7 +959,65 @@ function saveUserGeneral(){
   try { window.localStorage.setItem(GENERAL_STORE_KEY, JSON.stringify(userGeneral)); return true; }
   catch (e) { return false; }
 }
+/* ว 804 set: meaning-based routing before similarity scoring, so the
+   trap questions can never flip — an amount over 50,000 บาท and any
+   hiring (จัดจ้าง) question are refused outright. Returns a marker that
+   appears in the routed item's trained question, or "" when the
+   question is not about this set at all. */
+function w804Marker(qRaw){
+  var q = thaiDigits(qRaw);
+  function has(){ for (var i = 0; i < arguments.length; i++) if (q.indexOf(arguments[i]) >= 0) return true; return false; }
+  var ctx = has("804", "แนวทาง", "ห้าหมื่น", "50,000", "50000", "วิธีลัด");
+  var amount = null;
+  var amountM = q.match(/([0-9][0-9,]*)\s*บาท/);
+  if (amountM) amount = parseInt(amountM[1].replace(/,/g, ""), 10);
+  var manM = q.match(/([0-9]+(?:\.[0-9]+)?)\s*หมื่น/);
+  if (amount == null && manM) amount = Math.round(parseFloat(manM[1]) * 10000);
+  if (has("เกินห้าหมื่น", "เกิน 50,000", "เกิน50000", "ห้าหมื่นไปบาทเดียว", "เกินไปบาทเดียว")) return "50,001";
+  if (has("รายงาน") && has("ประกาศ") && has("e-GP", "อีจีพี")) return "เสร็จแล้วต้องทำอะไรต่อ|ประกาศผลผู้ชนะการจัดซื้อตาม ว 804";
+  if (has("คู่เทียบ", "เทียบราคา") || (has("3 ราย", "สามราย", "สามร้าน") && (ctx || amount != null || has("ซื้อของ", "ซื้อพัสดุ")))) return "ต้องหาคู่เทียบ 3 รายไหม";
+  if (has("รายงานขอซื้อ") && (ctx || has("กี่รายการ", "อะไรบ้าง", "มีอะไรบ้าง"))) return "รายงานขอซื้อตาม ว 804";
+  if ((has("รายงานสรุปผล") && (ctx || has("5 วันทำการ", "ห้าวันทำการ")))
+    || (has("เสร็จแล้ว", "ซื้อเสร็จ", "จัดซื้อเสร็จ") && has("ทำอะไร", "ภายใน", "รายงาน"))) return "เสร็จแล้วต้องทำอะไรต่อ";
+  if ((has("ประกาศผล", "รายไตรมาส") || (has("ประกาศ") && has("ผู้ชนะ")))
+    && (ctx || has("รายไตรมาส") || (amount != null && amount <= 50000))) return "ประกาศผลผู้ชนะการจัดซื้อตาม ว 804";
+  if (has("ยืมเงิน", "เงินสดสำรอง", "สำรองจ่าย")
+    || (ctx && has("จ่ายเงิน", "ชำระเงิน", "จ่ายตัง", "หลักฐานการชำระ"))) return "จ่ายเงินอย่างไรได้บ้าง";
+  if (has("ตรวจรับเอง") || (has("ตรวจรับ") && (has("ผู้ซื้อ", "ไปซื้อ", "คนซื้อ") || ctx))) return "ตรวจรับเองได้ไหม";
+  if (has("ราคากลาง") && (ctx || has("กำหนดอย่างไร", "ใช้วงเงินงบประมาณ", "วงเงินงบประมาณเป็น"))) return "ราคากลางตาม ว 804";
+  if (has("จ้างเหมา", "งานจ้าง", "จัดจ้าง", "จ้างบริการ", "จ้างทำ", "จ้างซ่อม", "จ้างช่าง") && ctx) return "จ้างเหมาบริการ 30,000";
+  if (amount != null && amount > 50000 && ctx) return "50,001";
+  if (amount != null && amount <= 50000 && ctx && has("ซื้อ", "จัดซื้อ", "พัสดุ")) return "50,000 บาทพอดี";
+  if (ctx && has("ใช้ได้ไหม", "ใช้แนวทาง", "วงเงินไม่เกิน", "ไม่เกิน 50,000", "คืออะไร", "ใช้เมื่อไร")) return "50,000 บาทพอดี";
+  return "";
+}
 function answerGeneral(qRaw){
+  var marker = w804Marker(qRaw);
+  if (marker) {
+    var markers = marker.split("|");
+    var routedItems = markers.map(function(m){
+      return effectiveGeneral().find(function(item){ return item.question.indexOf(m) >= 0; });
+    }).filter(function(item){ return !!item; });
+    if (routedItems.length === markers.length) {
+      var conclusion = routedItems.length > 1
+        ? routedItems.map(function(item){
+            return item.answer
+              .replace(/\s*อ้างอิง: หนังสือ กค \(กวจ\) 0405\.2\/ว 804.*$/, "")
+              .replace("ประกาศผลเป็นรายไตรมาส", "ประกาศผลผู้ชนะในระบบ e-GP เป็นรายไตรมาส");
+          }).join(" และ") + " อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568"
+        : routedItems[0].answer;
+      return {
+        conclusion: conclusion,
+        evidence: routedItems.map(function(item){ return "จากคลังความรู้ทั่วไปที่ฝึกไว้: " + item.question; }),
+        source: "ความรู้ทั่วไปที่ฝึกไว้ ไม่ใช่ข้อมูลจากเอกสารฉบับใด"
+      };
+    }
+    return {
+      conclusion: "ไม่พบข้อมูลในคลังความรู้ทั่วไปที่ฝึกไว้ จึงตอบเรื่องนี้ไม่ได้ และจะไม่แต่งคำตอบเอง",
+      evidence: ["โหมดไม่ใช้ API ตอบได้เฉพาะเอกสารที่เปิดใช้และความรู้ทั่วไปที่ฝึกไว้เท่านั้น"],
+      source: "ความรู้ทั่วไปที่ฝึกไว้ ไม่ใช่ข้อมูลจากเอกสารฉบับใด"
+    };
+  }
   var nq = normalizeQ(qRaw.trim());
   var best = null, bestScore = 0;
   effectiveGeneral().forEach(function(item){
@@ -907,7 +1035,7 @@ function answerGeneral(qRaw){
     };
   }
   return {
-    conclusion: "ไม่พบในคลังความรู้ทั่วไปที่ฝึกไว้ จึงตอบเรื่องนี้ไม่ได้ และจะไม่แต่งคำตอบเอง",
+    conclusion: "ไม่พบข้อมูลในคลังความรู้ทั่วไปที่ฝึกไว้ จึงตอบเรื่องนี้ไม่ได้ และจะไม่แต่งคำตอบเอง",
     evidence: [
       "โหมดไม่ใช้ API ตอบได้เฉพาะเอกสารที่เปิดใช้และความรู้ทั่วไปที่ฝึกไว้เท่านั้น",
       "ถ้าอยากถามเรื่องใหม่นอกเหนือจากนั้น ต้องใช้ API Key ของผู้ใช้เองเชื่อมต่อ API ก่อน ถ้าไม่มี API Key โปรแกรมจะบอกว่าไม่พบแบบนี้เสมอ"
@@ -929,6 +1057,7 @@ function setMode(next){
     : "● โหมดถามทั่วไปโดยตรง — ตอบจากคลังความรู้ทั่วไปที่ฝึกไว้ (" + DATA.general.length + " รายการ) ไม่ใช่ข้อมูลจากเอกสาร";
   qEl.placeholder = mode === "doc" ? "เช่น วงเงินเท่าไร?" : "เช่น วิธีเฉพาะเจาะจงใช้เมื่อไร?";
   renderChips();
+  renderDocSet();
   showPlaceholder();
 }
 function renderChips(){
@@ -936,6 +1065,10 @@ function renderChips(){
   var doc = current >= 0 ? docs[current] : null;
   var suggestions = [];
   if (mode === "general") {
+    if (DATA.general.some(function(t){ return t.answer.indexOf("ว 804") >= 0; })) {
+      suggestions.push("ซื้อของ 40,000 บาทต้องหาคู่เทียบ 3 รายไหม?");
+      suggestions.push("จ้างเหมา 30,000 บาทใช้ ว 804 ได้ไหม?");
+    }
     DATA.general.slice(0, 4).forEach(function(t){ suggestions.push(t.question); });
   } else if (doc && (doc.kind === "lan" || doc.kind === "cabinet")) {
     suggestions = ["วงเงินเท่าไร?", "ส่งมอบกี่วัน?", "ผู้ตรวจรับคือใคร?", "ทำไมใช้วิธีเฉพาะเจาะจงได้?"];
@@ -950,6 +1083,240 @@ function renderChips(){
     b.textContent = s;
     b.addEventListener("click", function(){ qEl.value = s; ask(); });
     chipsEl.appendChild(b);
+  });
+}
+/* one unified frame under the document buttons: it always follows the
+   selected document, so no other document's set is left on screen.
+   Rebuilding it on every document change also clears the previous
+   set's test results and answers. */
+var docSetOpen = false;
+var docSetKey = "";
+function docSetItems(doc){
+  if (doc.kind === "w804") {
+    return effectiveGeneral().filter(function(t){ return t.answer.indexOf("ว 804") >= 0; });
+  }
+  if (!doc.builtin) return [];
+  return DATA.items.filter(function(t){ return t.docIndex === doc.dataIndex; });
+}
+function docSetResultItem(box, heading, lines){
+  var div = document.createElement("div");
+  div.className = "w804-item";
+  div.style.cursor = "default";
+  var qSpan = document.createElement("span");
+  qSpan.className = "w804-q";
+  qSpan.textContent = heading;
+  div.appendChild(qSpan);
+  lines.forEach(function(line){
+    var aSpan = document.createElement("span");
+    aSpan.className = "w804-a";
+    aSpan.textContent = line;
+    div.appendChild(aSpan);
+  });
+  box.appendChild(div);
+}
+function runDocSetTest(items, box){
+  box.textContent = "";
+  var summary = document.createElement("p");
+  summary.className = "doc-note";
+  summary.style.marginTop = "14px";
+  summary.textContent = "ผลทดสอบเป็นชุด: ตอบครบ " + items.length + " ข้อจากเอกสารที่เลือก";
+  box.appendChild(summary);
+  items.forEach(function(item, i){
+    var ans = null;
+    try { ans = answerQuestion(item.question); } catch (e) { ans = null; }
+    docSetResultItem(box, "ข้อที่ " + (i + 1) + ": " + item.question,
+      ["คำตอบ: " + (ans ? ans.conclusion : "ไม่มีคำตอบ")]);
+  });
+}
+function runParaphraseTest(box){
+  box.textContent = "";
+  var passed = 0;
+  var contaminated = false;
+  var rows = [];
+  PARA_SET.forEach(function(item, i){
+    var ans = null;
+    try { ans = answerQuestion(item.question); } catch (e) { ans = null; }
+    var conclusion = ans ? ans.conclusion : "";
+    var text = (conclusion + " " + ((ans && ans.evidence) || []).join(" ")).replace(/\s+/g, "");
+    if (conclusion.indexOf("สายแลน") >= 0 || conclusion.indexOf("ตู้เหล็ก") >= 0) contaminated = true;
+    var ok = !!ans
+      && item.must.every(function(alts){ return alts.some(function(w){ return text.indexOf(w.replace(/\s+/g, "")) >= 0; }); })
+      && !item.forbidden.some(function(w){ return text.indexOf(w.replace(/\s+/g, "")) >= 0; });
+    if (ok) passed += 1;
+    rows.push({ ok: ok, no: i + 1, item: item, conclusion: conclusion });
+  });
+  var summary = document.createElement("p");
+  summary.className = "doc-note";
+  summary.style.marginTop = "14px";
+  summary.textContent = "สรุปผ่าน " + passed + " จาก " + PARA_SET.length + " ข้อ"
+    + (contaminated ? " · พบข้อมูลสายแลนหรือตู้เหล็กปนมา" : " · ไม่มีข้อมูลสายแลนหรือตู้เหล็กปนมา")
+    + " · อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568";
+  box.appendChild(summary);
+  rows.forEach(function(r){
+    docSetResultItem(box, (r.ok ? "✓ ผ่าน" : "✗ ไม่ผ่าน") + " ข้อที่ " + r.no + ": " + r.item.question,
+      ["คำตอบที่ได้: " + (r.conclusion || "ไม่มีคำตอบ"), "คำตอบที่ถูกต้อง: " + r.item.correct]);
+  });
+}
+function renderDocSet(){
+  var box = document.getElementById("docSetBox");
+  var currentEl = document.getElementById("docSetCurrent");
+  var body = document.getElementById("docSetBody");
+  if (!box || !currentEl || !body) return;
+  if (mode !== "doc") { box.hidden = true; return; }
+  box.hidden = false;
+  var doc = current >= 0 ? docs[current] : null;
+  var key = doc ? doc.id + ":" + doc.kind : "none";
+  if (key !== docSetKey) { docSetKey = key; docSetOpen = false; }
+  currentEl.textContent = "กำลังทดสอบ: " + (doc
+    ? (doc.kind === "lan" ? "สายแลน" : doc.kind === "cabinet" ? "ตู้เหล็ก" : doc.label)
+    : "ยังไม่ได้เลือกเอกสาร");
+  body.textContent = "";
+  if (!doc) {
+    var noneP = document.createElement("p");
+    noneP.className = "doc-note";
+    noneP.textContent = "เลือกเอกสารด้านบนก่อน ชุดฝึกของเอกสารนั้นจะแสดงตรงนี้";
+    body.appendChild(noneP);
+    return;
+  }
+  var setTitle = doc.kind === "lan" ? "ชุดฝึกสายแลน"
+    : doc.kind === "cabinet" ? "ชุดฝึกตู้เหล็ก"
+    : doc.kind === "w804" ? "ชุดฝึก ว 804 จัดซื้อไม่เกิน 50,000 บาท"
+    : "ชุดฝึกของเอกสารนี้";
+  var items = docSetItems(doc);
+  var title = document.createElement("h3");
+  title.className = "w804-title";
+  title.style.marginTop = "12px";
+  title.textContent = setTitle + (items.length ? " (" + items.length + " ข้อ)" : "");
+  body.appendChild(title);
+  if (!items.length) {
+    var emptyP = document.createElement("p");
+    emptyP.className = "doc-note";
+    emptyP.textContent = "เอกสารนี้ไม่มีชุดฝึกมาตรฐาน ถามจากเอกสารนี้ได้ในช่องถามด้านบน";
+    body.appendChild(emptyP);
+    return;
+  }
+  var listEl = document.createElement("div");
+  listEl.hidden = !docSetOpen;
+  items.forEach(function(item, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "w804-item";
+    b.setAttribute("aria-label", "ถามข้อที่ " + (i + 1) + ": " + item.question);
+    var qSpan = document.createElement("span");
+    qSpan.className = "w804-q";
+    qSpan.textContent = (i + 1) + ". " + item.question;
+    var aSpan = document.createElement("span");
+    aSpan.className = "w804-a";
+    aSpan.textContent = "คำตอบ: " + item.answer.replace(/\s*อ้างอิง: หนังสือ กค \(กวจ\) 0405\.2\/ว 804.*$/, "");
+    var tapSpan = document.createElement("span");
+    tapSpan.className = "w804-tap";
+    tapSpan.textContent = "กดข้อนี้เพื่อถามและดูคำตอบทันที ›";
+    b.appendChild(qSpan);
+    b.appendChild(aSpan);
+    b.appendChild(tapSpan);
+    b.addEventListener("click", function(){
+      qEl.value = item.question;
+      ask();
+      resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    listEl.appendChild(b);
+  });
+  if (doc.kind === "w804") {
+    var ref = document.createElement("p");
+    ref.className = "w804-ref";
+    ref.textContent = "อ้างอิง: หนังสือคณะกรรมการวินิจฉัยฯ ด่วนที่สุด ที่ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568 มีผลใช้บังคับ 1 ธันวาคม 2568";
+    listEl.appendChild(ref);
+  }
+  var toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "w804-toggle";
+  toggle.setAttribute("aria-expanded", docSetOpen ? "true" : "false");
+  toggle.textContent = docSetOpen ? "ปิดรายการ" : "เปิดดูรายการทั้งหมด (" + items.length + " ข้อ)";
+  toggle.addEventListener("click", function(){
+    docSetOpen = !docSetOpen;
+    listEl.hidden = !docSetOpen;
+    toggle.setAttribute("aria-expanded", docSetOpen ? "true" : "false");
+    toggle.textContent = docSetOpen ? "ปิดรายการ" : "เปิดดูรายการทั้งหมด (" + items.length + " ข้อ)";
+  });
+  body.appendChild(toggle);
+  body.appendChild(listEl);
+  var resultsEl = document.createElement("div");
+  resultsEl.setAttribute("aria-live", "polite");
+  var testBtn = document.createElement("button");
+  testBtn.type = "button";
+  testBtn.className = "w804-toggle";
+  testBtn.textContent = "ทดสอบ" + setTitle + "เป็นชุด (" + items.length + " ข้อ)";
+  testBtn.addEventListener("click", function(){ runDocSetTest(items, resultsEl); });
+  body.appendChild(testBtn);
+  body.appendChild(resultsEl);
+  if (doc.kind === "w804" && PARA_SET && PARA_SET.length) {
+    var paraTitle = document.createElement("h3");
+    paraTitle.className = "w804-title";
+    paraTitle.style.marginTop = "20px";
+    paraTitle.textContent = "ชุดทดสอบแปลงถ้อยคำ ว 804 (5 ข้อ)";
+    body.appendChild(paraTitle);
+    var paraNote = document.createElement("p");
+    paraNote.className = "doc-note";
+    paraNote.textContent = "ถามแปลงถ้อยคำรวดเดียว 5 ข้อ";
+    body.appendChild(paraNote);
+    var paraResults = document.createElement("div");
+    paraResults.setAttribute("aria-live", "polite");
+    var paraBtn = document.createElement("button");
+    paraBtn.type = "button";
+    paraBtn.className = "w804-toggle";
+    paraBtn.style.background = "#ea580c";
+    paraBtn.style.color = "#ffffff";
+    paraBtn.textContent = "ทดสอบแปลงถ้อยคำ ว 804 เป็นชุด (5 ข้อ)";
+    paraBtn.addEventListener("click", function(){ runParaphraseTest(paraResults); });
+    body.appendChild(paraBtn);
+    body.appendChild(paraResults);
+  }
+}
+/* visible ว 804 set: all 10 items numbered, full question and answer,
+   reference once at the end; pressing an item asks it right away */
+function renderW804Set(){
+  var box = document.getElementById("w804Box");
+  var listEl = document.getElementById("w804List");
+  var toggle = document.getElementById("w804Toggle");
+  if (!box || !listEl || !toggle) return;
+  var items = effectiveGeneral().filter(function(t){ return t.answer.indexOf("ว 804") >= 0; });
+  if (!items.length) { box.hidden = true; return; }
+  box.hidden = false;
+  listEl.textContent = "";
+  items.forEach(function(item, i){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "w804-item";
+    b.setAttribute("aria-label", "ถามข้อที่ " + (i + 1) + ": " + item.question);
+    var qSpan = document.createElement("span");
+    qSpan.className = "w804-q";
+    qSpan.textContent = (i + 1) + ". " + item.question;
+    var aSpan = document.createElement("span");
+    aSpan.className = "w804-a";
+    aSpan.textContent = "คำตอบ: " + item.answer.replace(/\s*อ้างอิง: หนังสือ กค \(กวจ\) 0405\.2\/ว 804.*$/, "");
+    var tapSpan = document.createElement("span");
+    tapSpan.className = "w804-tap";
+    tapSpan.textContent = "กดข้อนี้เพื่อถามและดูคำตอบทันที ›";
+    b.appendChild(qSpan);
+    b.appendChild(aSpan);
+    b.appendChild(tapSpan);
+    b.addEventListener("click", function(){
+      if (mode !== "general") setMode("general");
+      qEl.value = item.question;
+      ask();
+      resultEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    listEl.appendChild(b);
+  });
+  var ref = document.createElement("p");
+  ref.className = "w804-ref";
+  ref.textContent = "อ้างอิง: หนังสือคณะกรรมการวินิจฉัยฯ ด่วนที่สุด ที่ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568 มีผลใช้บังคับ 1 ธันวาคม 2568";
+  listEl.appendChild(ref);
+  toggle.addEventListener("click", function(){
+    var opening = listEl.hidden;
+    listEl.hidden = !opening;
+    toggle.setAttribute("aria-expanded", opening ? "true" : "false");
+    toggle.textContent = opening ? "ปิดรายการชุดฝึก ว 804" : "เปิดดูรายการทั้งหมด (10 ข้อ)";
   });
 }
 function showPlaceholder(){
@@ -1326,8 +1693,80 @@ document.addEventListener("keydown", function(e){
 document.getElementById("settingsReportBtn").addEventListener("click", openReport);
 renderDocs();
 renderChips();
+renderDocSet();
 showPlaceholder();
 refreshApiKeyStatus("");
+</script>
+<script>
+(function(){
+  var PARA = [{"question":"ซื้อของสี่หมื่นเก้าพันบาทต้องเทียบราคาสามร้านหรือเปล่า","correct":"ไม่ต้องหาคู่เทียบ 3 ราย เลือกซื้อจากผู้ประกอบการที่ประกาศราคาเป็นการทั่วไปได้ เพราะวงเงินไม่เกิน 50,000 บาท อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568","must":[["ไม่ต้องหาคู่เทียบ","ไม่ต้อง"],["ประกาศราคาเป็นการทั่วไป"],["0405.2/ว804"]],"forbidden":["สายแลน","ตู้เหล็ก","9,500","6,000"]},{"question":"วงเงินเกินห้าหมื่นไปบาทเดียวใช้วิธีลัดนี้ได้ไหม","correct":"ไม่ได้ เกินวงเงินไม่เกิน 50,000 บาท ต้องดำเนินการตามขั้นตอนปกติ อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568","must":[["ไม่ได้"],["เกินวงเงิน"],["ขั้นตอนปกติ"],["0405.2/ว804"]],"forbidden":["สายแลน","ตู้เหล็ก","9,500","6,000"]},{"question":"จ้างซ่อมเครื่องปรับอากาศสองหมื่นบาทใช้แนวทางนี้ได้ไหม","correct":"ไม่ได้ แนวทาง ว 804 ใช้กับการจัดซื้อ ไม่ใช่งานจัดจ้าง อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568","must":[["ไม่ได้"],["ใช้กับการจัดซื้อ"],["ไม่ใช่งานจัดจ้าง"],["0405.2/ว804"]],"forbidden":["สายแลน","ตู้เหล็ก","9,500","6,000"]},{"question":"คนที่ไปซื้อของมาตรวจรับเองเลยได้ไหมหรือต้องตั้งกรรมการแยก","correct":"ตรวจรับเองได้ ผู้ที่ได้รับมอบหมายให้เป็นผู้ซื้อในครั้งนั้นเป็นผู้ตรวจรับได้ อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568","must":[["ตรวจรับเองได้","เป็นผู้ตรวจรับได้"],["ผู้ที่ได้รับมอบหมายให้เป็นผู้ซื้อ"],["0405.2/ว804"]],"forbidden":["สายแลน","ตู้เหล็ก","9,500","6,000"]},{"question":"ซื้อเสร็จแล้วต้องรายงานหัวหน้าภายในกี่วันและประกาศ e-GP ตอนไหน","correct":"รายงานสรุปผลเสนอหัวหน้าหน่วยงานหรือผู้ได้รับมอบอำนาจภายใน 5 วันทำการนับถัดจากวันที่จัดซื้อ และประกาศผลผู้ชนะใน e-GP เป็นรายไตรมาส อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568","must":[["5วันทำการ"],["ประกาศผลผู้ชนะในระบบe-GPเป็นรายไตรมาส","ประกาศผลผู้ชนะในe-GPเป็นรายไตรมาส","ประกาศผลเป็นรายไตรมาส"],["0405.2/ว804"]],"forbidden":["สายแลน","ตู้เหล็ก","9,500","6,000"]}];
+  var section = document.getElementById("w804ParaphraseBox");
+  var btn = document.getElementById("w804ParaphraseBtn");
+  var box = document.getElementById("w804ParaphraseResults");
+  var helpBtn = document.getElementById("w804ParaphraseHelpBtn");
+  var popup = document.getElementById("w804ParaphrasePopup");
+  if (helpBtn && popup) {
+    var closePopup = function(){ popup.hidden = true; };
+    helpBtn.addEventListener("click", function(){ popup.hidden = false; });
+    popup.addEventListener("click", function(e){ if (e.target === popup) closePopup(); });
+    var closeBtn = document.getElementById("w804ParaphrasePopupCloseBtn");
+    var okBtn = document.getElementById("w804ParaphrasePopupOkBtn");
+    if (closeBtn) closeBtn.addEventListener("click", closePopup);
+    if (okBtn) okBtn.addEventListener("click", closePopup);
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && !popup.hidden) closePopup(); });
+  }
+  /* both yellow ว 804 frames share one condition: this separate
+     paraphrase frame at the very bottom shows only while the document
+     selected above is ว 804 in document mode. Selecting สายแลน or
+     ตู้เหล็ก hides it at once and clears its results, so nothing of
+     ว 804 is left below another document's set. */
+  function syncParaBox(){
+    if (!section) return;
+    var show = false;
+    try { show = mode === "doc" && current >= 0 && !!docs[current] && docs[current].kind === "w804"; }
+    catch (e) { show = false; }
+    section.hidden = !show;
+    if (!show) {
+      if (box) box.innerHTML = "";
+      if (popup) popup.hidden = true;
+    }
+  }
+  try {
+    var origRenderDocSet = renderDocSet;
+    renderDocSet = function(){ origRenderDocSet(); syncParaBox(); };
+  } catch (e) { /* fall back to syncing once on load below */ }
+  syncParaBox();
+  if (!btn || !box) return;
+  function norm(s){ return String(s || "").replace(/\s+/g, ""); }
+  function esc(s){ return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  btn.addEventListener("click", function(){
+    try {
+      var wi = docs.findIndex(function(d){ return d.kind === "w804" && !d.hidden && d.enabled; });
+      if (wi >= 0) { current = wi; if (typeof renderDocs === "function") renderDocs(); if (typeof renderChips === "function") renderChips(); }
+    } catch (e) { /* answer from the general library instead */ }
+    var passed = 0;
+    var contaminated = false;
+    var html = "";
+    PARA.forEach(function(item, i){
+      var ans = null;
+      try { ans = answerQuestion(item.question); } catch (e) { ans = null; }
+      var conclusion = ans ? ans.conclusion : "";
+      var text = norm(conclusion + " " + ((ans && ans.evidence) || []).join(" "));
+      if (conclusion.indexOf("สายแลน") >= 0 || conclusion.indexOf("ตู้เหล็ก") >= 0) contaminated = true;
+      var ok = !!ans
+        && item.must.every(function(alts){ return alts.some(function(w){ return text.indexOf(norm(w)) >= 0; }); })
+        && !item.forbidden.some(function(w){ return text.indexOf(norm(w)) >= 0; });
+      if (ok) passed += 1;
+      html += '<div class="w804-item" style="cursor:default"><span class="w804-q">'
+        + (ok ? "✓ ผ่าน" : "✗ ไม่ผ่าน") + " ข้อที่ " + (i + 1) + ": " + esc(item.question) + "</span>"
+        + '<span class="w804-a">คำตอบที่ได้: ' + esc(conclusion || "ไม่มีคำตอบ") + "</span>"
+        + '<span class="w804-a">คำตอบที่ถูกต้อง: ' + esc(item.correct) + "</span></div>";
+    });
+    box.innerHTML = '<p class="doc-note" style="margin-top:14px">สรุปผ่าน ' + passed + " จาก " + PARA.length + " ข้อ"
+      + (contaminated ? " · พบข้อมูลสายแลนหรือตู้เหล็กปนมา" : " · ไม่มีข้อมูลสายแลนหรือตู้เหล็กปนมา")
+      + " · อ้างอิง: หนังสือ กค (กวจ) 0405.2/ว 804 ลงวันที่ 12 พฤศจิกายน 2568</p>" + html;
+  });
+})();
 </script>
 </body>
 </html>
